@@ -1,0 +1,192 @@
+{
+  "languages": {
+    "javascript": {
+      "basics": [
+        "Variables: const, let, var - Use const by default, let for reassignment",
+        "Functions: function name() {} or const name = () => {}",
+        "Arrays: const arr = [1,2,3]; arr.map(), filter(), reduce()",
+        "Objects: const obj = {key: value}; obj.key or obj[\"key\"]",
+        "Promises: async/await or .then().catch()",
+        "Classes: class Name { constructor() {} method() {} }"
+      ],
+      "common_errors": {
+        "undefined is not a function": "Check if the variable is actually a function. Use typeof to verify.",
+        "cannot read property of undefined": "Check if the object exists before accessing properties. Use optional chaining: obj?.property",
+        "unexpected token": "Syntax error - check for missing brackets, commas, or quotes",
+        "promise rejection": "Add .catch() or try-catch with async/await to handle errors"
+      },
+      "snippets": {
+        "fetch api": "fetch(url).then(res => res.json()).then(data => console.log(data)).catch(err => console.error(err));",
+        "async function": "async function fetchData() { try { const res = await fetch(url); const data = await res.json(); return data; } catch (err) { console.error(err); } }",
+        "array map": "const doubled = arr.map(item => item * 2);",
+        "array filter": "const filtered = arr.filter(item => item > 10);",
+        "array reduce": "const sum = arr.reduce((acc, curr) => acc + curr, 0);"
+      }
+    },
+    "python": {
+      "basics": [
+        "Variables: name = value (dynamic typing)",
+        "Functions: def name(param): return value",
+        "Lists: list = [1,2,3]; list.append(), list.extend()",
+        "Dictionaries: dict = {\"key\": \"value\"}; dict[\"key\"]",
+        "List comprehensions: [x*2 for x in range(10)]",
+        "Classes: class Name: def __init__(self): pass"
+      ],
+      "common_errors": {
+        "IndentationError": "Python uses indentation for code blocks. Use 4 spaces consistently.",
+        "NameError": "Variable not defined. Check spelling and ensure it's defined before use.",
+        "TypeError": "Wrong type used. Check if you're mixing strings and numbers.",
+        "KeyError": "Dictionary key doesn't exist. Use dict.get(key, default) for safety."
+      },
+      "snippets": {
+        "read file": "with open(\"file.txt\", \"r\") as f: content = f.read()",
+        "write file": "with open(\"file.txt\", \"w\") as f: f.write(\"content\")",
+        "list comprehension": "squares = [x**2 for x in range(10)]",
+        "error handling": "try: risky_code() except Exception as e: print(f\"Error: {e}\")",
+        "class": "class Person: def __init__(self, name): self.name = name"
+      }
+    },
+    "java": {
+      "basics": [
+        "Variables: type name = value; (int, String, etc.)",
+        "Methods: public returnType name(params) { return value; }",
+        "Arrays: int[] arr = {1,2,3}; or int[] arr = new int[size];",
+        "Classes: public class Name { private fields; public methods; }",
+        "Exceptions: try-catch-finally blocks",
+        "Collections: ArrayList, HashMap, HashSet"
+      ],
+      "common_errors": {
+        "NullPointerException": "Check if object is null before using it. Use Optional<T> or null checks.",
+        "ArrayIndexOutOfBoundsException": "Array index exceeds size. Check array.length before accessing.",
+        "ClassCastException": "Invalid type cast. Verify types before casting.",
+        "ConcurrentModificationException": "Modifying collection while iterating. Use Iterator.remove() or copy collection."
+      },
+      "snippets": {
+        "main method": "public static void main(String[] args) { }",
+        "array loop": "for (int i = 0; i < arr.length; i++) { System.out.println(arr[i]); }",
+        "enhanced for": "for (String item : list) { System.out.println(item); }",
+        "try-catch": "try { riskyCode(); } catch (Exception e) { e.printStackTrace(); }",
+        "class template": "public class MyClass { private int value; public MyClass(int value) { this.value = value; } }"
+      }
+    },
+    "cpp": {
+      "basics": [
+        "Variables: type name = value; (int, double, string, etc.)",
+        "Functions: returnType name(params) { return value; }",
+        "Pointers: type* ptr = &variable; *ptr to dereference",
+        "References: type& ref = variable; (no dereferencing needed)",
+        "Classes: class Name { public: private: methods and fields };",
+        "Smart pointers: unique_ptr, shared_ptr, weak_ptr"
+      ],
+      "common_errors": {
+        "segmentation fault": "Accessing invalid memory. Check pointers, array bounds, and null checks.",
+        "memory leak": "Not freeing allocated memory. Use smart pointers or ensure delete/free.",
+        "undefined reference": "Linker error - missing implementation or library. Check includes and linking.",
+        "stack overflow": "Too much recursion or large local arrays. Use heap or reduce recursion."
+      },
+      "snippets": {
+        "vector": "std::vector<int> vec = {1,2,3}; vec.push_back(4);",
+        "smart pointer": "std::unique_ptr<MyClass> ptr = std::make_unique<MyClass>();",
+        "range loop": "for (const auto& item : container) { std::cout << item; }",
+        "lambda": "auto func = [](int x) { return x * 2; };",
+        "class": "class MyClass { public: MyClass() {} ~MyClass() {} void method(); };"
+      }
+    }
+  },
+  "concepts": {
+    "async programming": "Asynchronous programming allows code to run without blocking. Use callbacks, promises, or async/await.",
+    "rest api": "REST APIs use HTTP methods (GET, POST, PUT, DELETE) to interact with resources via URLs.",
+    "database query": "SQL: SELECT * FROM table WHERE condition; Use prepared statements to prevent SQL injection.",
+    "git basics": "git add . (stage), git commit -m \"message\" (commit), git push (upload), git pull (download)",
+    "debugging": "Use breakpoints, console.log/print statements, debugger tools, and step through code line by line.",
+    "testing": "Write unit tests to verify individual functions, integration tests for components, E2E tests for workflows.",
+    "design patterns": "Singleton, Factory, Observer, Strategy - reusable solutions to common problems.",
+    "algorithms": "Sort: O(n log n), Search: O(log n) binary, O(n) linear. Hash tables: O(1) average.",
+    "data structures": "Array, LinkedList, Stack, Queue, Tree, Graph, HashMap - choose based on access patterns.",
+    "performance": "Profile first, optimize bottlenecks. Use caching, lazy loading, efficient algorithms."
+  },
+  "frameworks": {
+    "react": {
+      "basics": "Components, Props, State, Hooks (useState, useEffect), JSX syntax",
+      "hooks": "useState for state, useEffect for side effects, useContext for global state, useMemo for optimization",
+      "snippets": {
+        "component": "function MyComponent() { return <div>Hello</div>; }",
+        "useState": "const [state, setState] = useState(initialValue);",
+        "useEffect": "useEffect(() => { /* effect */ return () => { /* cleanup */ }; }, [deps]);"
+      }
+    },
+    "node": {
+      "basics": "Express for servers, async/await, streams, events, modules",
+      "snippets": {
+        "express server": "const express = require(\"express\"); const app = express(); app.listen(3000);",
+        "async handler": "app.get(\"/\", async (req, res) => { const data = await fetchData(); res.json(data); });"
+      }
+    },
+    "django": {
+      "basics": "Models, Views, Templates, ORM, Admin interface",
+      "snippets": {
+        "model": "class MyModel(models.Model): name = models.CharField(max_length=100)",
+        "view": "def my_view(request): return render(request, \"template.html\", context)"
+      }
+    }
+  },
+  "errorSolutions": {
+    "timeout": "Increase timeout setting, check network connection, optimize query performance, add retry logic",
+    "out of memory": "Reduce data size, use pagination, implement streaming, increase heap size, fix memory leaks",
+    "connection refused": "Check if service is running, verify port number, check firewall, ensure correct hostname",
+    "authentication failed": "Verify credentials, check token expiration, ensure proper permissions, regenerate API keys",
+    "rate limit exceeded": "Implement exponential backoff, cache responses, reduce request frequency, upgrade plan",
+    "cors error": "Enable CORS on server, add proper headers, use proxy for development, check origin settings",
+    "permission denied": "Check file/folder permissions, run with proper privileges, verify user access rights",
+    "module not found": "Install dependencies (npm install), check import path, verify package.json, clear cache"
+  },
+  "bestPractices": {
+    "code quality": [
+      "Use meaningful variable names",
+      "Keep functions small and focused",
+      "Add comments for complex logic",
+      "Follow consistent style guide",
+      "Handle errors properly",
+      "Write tests for critical code"
+    ],
+    "security": [
+      "Validate all user input",
+      "Use parameterized queries",
+      "Hash passwords with bcrypt",
+      "Use HTTPS for sensitive data",
+      "Keep dependencies updated",
+      "Implement rate limiting"
+    ],
+    "performance": [
+      "Profile before optimizing",
+      "Use caching strategically",
+      "Optimize database queries",
+      "Lazy load resources",
+      "Minimize network requests",
+      "Use CDN for static assets"
+    ]
+  },
+  "quickReference": {
+    "http status codes": {
+      "200": "OK - Success",
+      "201": "Created - Resource created",
+      "400": "Bad Request - Invalid input",
+      "401": "Unauthorized - Authentication required",
+      "403": "Forbidden - No permission",
+      "404": "Not Found - Resource doesn't exist",
+      "500": "Internal Server Error - Server problem",
+      "503": "Service Unavailable - Server down"
+    },
+    "git commands": {
+      "init": "git init - Initialize repository",
+      "clone": "git clone <url> - Clone repository",
+      "add": "git add . - Stage changes",
+      "commit": "git commit -m \"msg\" - Commit changes",
+      "push": "git push - Push to remote",
+      "pull": "git pull - Pull from remote",
+      "branch": "git branch <name> - Create branch",
+      "checkout": "git checkout <branch> - Switch branch",
+      "merge": "git merge <branch> - Merge branch"
+    }
+  }
+}

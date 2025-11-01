@@ -1,0 +1,29 @@
+{
+  "name": "rawrz-chat-backend",
+  "version": "1.0.0",
+  "description": "RawrZ Chat Backend with 20+ Agent Orchestration for BigDaddyG",
+  "main": "RawrZ-Chat-Backend.js",
+  "scripts": {
+    "start": "node RawrZ-Chat-Backend.js",
+    "dev": "nodemon RawrZ-Chat-Backend.js",
+    "test": "node test-backend.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.14.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "rawrz",
+    "ai",
+    "agents",
+    "bigdaddyg",
+    "orchestration",
+    "chat"
+  ],
+  "author": "RawrZ System",
+  "license": "MIT"
+}

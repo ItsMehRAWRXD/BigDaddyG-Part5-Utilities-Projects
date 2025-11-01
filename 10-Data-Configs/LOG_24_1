@@ -1,0 +1,14 @@
+2025/10/20-22:39:44.815 6154 Creating DB C:\temp\edge-dev\Default\Local Storage\leveldb since it was missing.
+2025/10/20-22:39:44.852 6154 Reusing MANIFEST C:\temp\edge-dev\Default\Local Storage\leveldb/MANIFEST-000001
+2025/10/20-23:34:11.933 5300 Level-0 table #5: started
+2025/10/20-23:34:11.936 5300 Level-0 table #5: 32558 bytes OK
+2025/10/20-23:34:11.939 5300 Delete type=0 #3
+2025/10/20-23:44:53.339 5300 Level-0 table #7: started
+2025/10/20-23:44:53.343 5300 Level-0 table #7: 21857 bytes OK
+2025/10/20-23:44:53.348 5300 Delete type=0 #4
+2025/10/20-23:57:03.559 5300 Level-0 table #9: started
+2025/10/20-23:57:03.564 5300 Level-0 table #9: 17732 bytes OK
+2025/10/20-23:57:03.568 5300 Delete type=0 #6
+2025/10/21-01:07:49.494 5300 Level-0 table #11: started
+2025/10/21-01:07:49.498 5300 Level-0 table #11: 29717 bytes OK
+2025/10/21-01:07:49.502 5300 Delete type=0 #8

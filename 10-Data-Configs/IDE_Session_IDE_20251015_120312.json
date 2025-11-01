@@ -1,0 +1,29 @@
+{
+  "History": "[12:03:12] [INFO] Starting Agent Mode operation: compile on demo_project",
+  "Mode": "Agent",
+  "WorkingDir": "D:\\",
+  "Duration": {
+    "Ticks": 41311837,
+    "Days": 0,
+    "Hours": 0,
+    "Milliseconds": 131,
+    "Microseconds": 183,
+    "Nanoseconds": 700,
+    "Minutes": 0,
+    "Seconds": 4,
+    "TotalDays": 4.7814626157407405E-05,
+    "TotalHours": 0.0011475510277777778,
+    "TotalMilliseconds": 4131.1837,
+    "TotalMicroseconds": 4131183.7,
+    "TotalNanoseconds": 4131183700.0,
+    "TotalMinutes": 0.06885306166666667,
+    "TotalSeconds": 4.1311837
+  },
+  "Session": "IDE_20251015_120312",
+  "Metrics": {
+    "Compilations": 2,
+    "OperationsPerformed": 0,
+    "FilesAnalyzed": 0,
+    "Errors": 0
+  }
+}

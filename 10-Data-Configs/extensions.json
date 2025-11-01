@@ -1,0 +1,16 @@
+{
+    "recommendations": [
+        "github.copilot",
+        "rawrz-underground.rawrz-agentic",
+        "ms-edgedevtools.vscode-edge-devtools",
+        "nilssoderman.batch-runner",
+        "bigdaddyg.bigdaddyg-asm-ide",
+        "ms-vscode.powershell",
+        "feiskyer.chatgpt-copilot",
+        "your-name.cursor-multi-ai",
+        "github.vscode-pull-request-github",
+        "your-name.cursor-simple-ai",
+        "continue.continue",
+        "taldennis-unfoldai-chatgpt-copilot.unfoldai"
+    ]
+}

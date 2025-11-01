@@ -1,0 +1,10 @@
+{
+  "Editor": {
+    "Lines": [
+      "int main() { return 42; }\r",
+      ""
+    ],
+    "File": "test_agentic.c",
+    "Suggestions": []
+  }
+}

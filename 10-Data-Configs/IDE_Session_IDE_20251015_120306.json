@@ -1,0 +1,29 @@
+{
+  "History": "[12:03:06] [INFO] Starting Plan Mode analysis of: demo_project",
+  "Mode": "Plan",
+  "WorkingDir": "D:\\",
+  "Duration": {
+    "Ticks": 143716,
+    "Days": 0,
+    "Hours": 0,
+    "Milliseconds": 14,
+    "Microseconds": 371,
+    "Nanoseconds": 600,
+    "Minutes": 0,
+    "Seconds": 0,
+    "TotalDays": 1.6633796296296297E-07,
+    "TotalHours": 3.992111111111111E-06,
+    "TotalMilliseconds": 14.3716,
+    "TotalMicroseconds": 14371.6,
+    "TotalNanoseconds": 14371600.0,
+    "TotalMinutes": 0.00023952666666666666,
+    "TotalSeconds": 0.0143716
+  },
+  "Session": "IDE_20251015_120306",
+  "Metrics": {
+    "Compilations": 0,
+    "OperationsPerformed": 2,
+    "FilesAnalyzed": 0,
+    "Errors": 0
+  }
+}

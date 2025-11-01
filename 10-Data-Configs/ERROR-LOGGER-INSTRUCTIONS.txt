@@ -1,0 +1,10 @@
+IDE Error Logger - Quick Setup
+=================================
+
+1. Open: D:\puppeteer-agent\BigDaddyG-3Panel-Workspace.html
+2. Add this script before </body> tag:
+3. The code is in: D:\IDE-ERROR-LOGGER.js
+4. After adding, reload IDE and open console (F12)
+5. Use: getAllErrors() to see all errors
+6. Use: downloadErrorLog() to download JSON file
+

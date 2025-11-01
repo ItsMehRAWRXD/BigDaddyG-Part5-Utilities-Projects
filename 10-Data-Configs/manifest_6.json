@@ -1,0 +1,16 @@
+{
+  "id": "terminal",
+  "name": "Terminal",
+  "description": "Command-line interface for GenesisOS",
+  "version": "1.0.0",
+  "icon": "💻",
+  "category": "system",
+  "permissions": {
+    "fs": ["/home/*", "/tmp/*"],
+    "proc": true,
+    "net": false,
+    "ai": true
+  },
+  "main": "main.js",
+  "type": "app"
+}

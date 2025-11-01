@@ -1,0 +1,6 @@
+{
+  "bigdaddyg.ollamaEndpoint": "http://localhost:11434",
+  "bigdaddyg.temperature": 0.7,
+  "bigdaddyg.model": "BigDaddyG:latest",
+  "bigdaddyg.enabled": true
+}

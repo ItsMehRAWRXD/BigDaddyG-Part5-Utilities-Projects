@@ -1,0 +1,19 @@
+{
+  "name": "mycopilot-ide",
+  "version": "1.0.0",
+  "main": "standalone-server.js",
+  "bin": "standalone-server.js",
+  "pkg": {
+    "assets": [
+      "**/*.html",
+      "**/*.css",
+      "**/*.js",
+      "js/**/*",
+      "css/**/*"
+    ],
+    "targets": [
+      "node20-win-x64"
+    ],
+    "outputPath": "dist"
+  }
+}

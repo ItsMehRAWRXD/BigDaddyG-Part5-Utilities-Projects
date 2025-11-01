@@ -1,0 +1,17 @@
+[
+  {
+    "provider": "universal",
+    "content": "D:\\ - Only directory allowed! All work must be done in D:\\ drive only.",
+    "timestamp": 1704067300000
+  },
+  {
+    "provider": "universal",
+    "content": "NO EMOJIS - Never use emojis in code, comments, or responses.",
+    "timestamp": 1704067301000
+  },
+  {
+    "provider": "universal",
+    "content": "Personal drives are off-limits - Do not access or reference any drives other than D:\\",
+    "timestamp": 1704067302000
+  }
+]

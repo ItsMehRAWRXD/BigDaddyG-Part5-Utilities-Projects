@@ -1,0 +1,13 @@
+{
+  "AI": {
+    "Action": "code_completion",
+    "Response": {
+      "PowerShell": "Write-Host \"Hello World\" -ForegroundColor Green",
+      "JavaScript": "console.log(\"Hello World\");",
+      "Python": "print(\"Hello World\")",
+      "C++": "std::cout << \"Hello World\" << std::endl;"
+    },
+    "Timestamp": "2025-10-15T12:28:24.3532788-04:00",
+    "Query": "Write a hello world function"
+  }
+}

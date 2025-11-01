@@ -1,0 +1,21 @@
+{
+  "Debugger": {
+    "Breakpoints": [
+      {
+        "Line": 2,
+        "Function": "main",
+        "Type": "Function Entry"
+      },
+      {
+        "Line": 1,
+        "Variable": "42",
+        "Type": "Variable Declaration"
+      }
+    ],
+    "State": "Running",
+    "File": "test_agentic.c",
+    "CurrentLine": 1,
+    "Variables": {},
+    "CallStack": []
+  }
+}

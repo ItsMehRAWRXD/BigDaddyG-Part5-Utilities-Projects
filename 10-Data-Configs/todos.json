@@ -1,0 +1,16 @@
+[
+  {
+    "text": "[ALL] Implement dark/light theme toggle with persistence",
+    "completed": true,
+    "priority": false,
+    "timestamp": 1704067225000,
+    "provider": "all"
+  },
+  {
+    "text": "[ALL] Create backup/restore functionality for all data",
+    "completed": true,
+    "priority": false,
+    "timestamp": 1704067229000,
+    "provider": "all"
+  }
+]

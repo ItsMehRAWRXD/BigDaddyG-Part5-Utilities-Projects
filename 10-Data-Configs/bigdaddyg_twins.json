@@ -1,0 +1,61 @@
+{
+  "base_model": "BigDaddyG",
+  "num_twins": 5,
+  "twins": [
+    {
+      "name": "BigDaddyG_1",
+      "base_model": "BigDaddyG",
+      "twin_index": 0,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "epochs": 50,
+      "random_seed": 42,
+      "optimizer": "adam",
+      "loss_function": "categorical_crossentropy"
+    },
+    {
+      "name": "BigDaddyG_2",
+      "base_model": "BigDaddyG",
+      "twin_index": 1,
+      "learning_rate": 0.0011,
+      "batch_size": 36,
+      "epochs": 52,
+      "random_seed": 43,
+      "optimizer": "adam",
+      "loss_function": "categorical_crossentropy"
+    },
+    {
+      "name": "BigDaddyG_3",
+      "base_model": "BigDaddyG",
+      "twin_index": 2,
+      "learning_rate": 0.0012000000000000001,
+      "batch_size": 40,
+      "epochs": 54,
+      "random_seed": 44,
+      "optimizer": "adam",
+      "loss_function": "categorical_crossentropy"
+    },
+    {
+      "name": "BigDaddyG_4",
+      "base_model": "BigDaddyG",
+      "twin_index": 3,
+      "learning_rate": 0.0013,
+      "batch_size": 44,
+      "epochs": 56,
+      "random_seed": 45,
+      "optimizer": "adam",
+      "loss_function": "categorical_crossentropy"
+    },
+    {
+      "name": "BigDaddyG_5",
+      "base_model": "BigDaddyG",
+      "twin_index": 4,
+      "learning_rate": 0.0014,
+      "batch_size": 48,
+      "epochs": 58,
+      "random_seed": 46,
+      "optimizer": "adam",
+      "loss_function": "categorical_crossentropy"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "bigdaddyg-backend",
+  "version": "1.0.0",
+  "description": "Backend services for BigDaddyG IDE",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "hub": "node agent-hub.js",
+    "micro": "node micro-server.js",
+    "ten": "node tenliner-api.js",
+    "dev": "concurrently \"npm run hub\" \"npm run micro\" \"npm run ten\"",
+    "install-all": "npm install && cd ../puppeteer-agent && npm install"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "express": "^4.21.0",
+    "cors": "^2.8.5",
+    "concurrently": "^8.2.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

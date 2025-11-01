@@ -1,0 +1,29 @@
+{
+  "History": "[12:02:58] [INFO] Starting Agent Mode operation: compile on test_agentic.c",
+  "Mode": "Agent",
+  "WorkingDir": "D:\\",
+  "Duration": {
+    "Ticks": 10587524,
+    "Days": 0,
+    "Hours": 0,
+    "Milliseconds": 58,
+    "Microseconds": 752,
+    "Nanoseconds": 400,
+    "Minutes": 0,
+    "Seconds": 1,
+    "TotalDays": 1.2254078703703704E-05,
+    "TotalHours": 0.00029409788888888887,
+    "TotalMilliseconds": 1058.7524,
+    "TotalMicroseconds": 1058752.4,
+    "TotalNanoseconds": 1058752400.0,
+    "TotalMinutes": 0.017645873333333333,
+    "TotalSeconds": 1.0587524
+  },
+  "Session": "IDE_20251015_120258",
+  "Metrics": {
+    "Compilations": 1,
+    "OperationsPerformed": 0,
+    "FilesAnalyzed": 0,
+    "Errors": 0
+  }
+}

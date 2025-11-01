@@ -1,0 +1,19 @@
+﻿{
+    "version":  "0.2.0",
+    "configurations":  [
+                           {
+                               "name":  "Launch BigDaddyG-Engine",
+                               "request":  "launch",
+                               "runtimeArgs":  [
+                                                   "--loader",
+                                                   "ts-node/esm"
+                                               ],
+                               "type":  "node",
+                               "console":  "integratedTerminal",
+                               "program":  "D:\\BigDaddyG-Cursor-Extension/src/BigDaddyGEngine/main.tsx",
+                               "env":  {
+                                           "NODE_ENV":  "development"
+                                       }
+                           }
+                       ]
+}

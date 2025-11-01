@@ -1,0 +1,18 @@
+﻿{
+    "LastWrite":  null,
+    "FilePath":  "D:\\Microsoft VS Code\\resources\\app\\extensions\\latex\\syntaxes\\cpp-grammar-bailout.tmLanguage.json",
+    "MatchedTerms":  [
+                         "asm"
+                     ],
+    "SearchTerms":  [
+                        "eon asm",
+                        "eon assembly",
+                        "eon compiler",
+                        "assembly compiler",
+                        "eon",
+                        "asm"
+                    ],
+    "FileName":  "cpp-grammar-bailout.tmLanguage.json",
+    "FoundAt":  "2025-10-27T01:48:50.792Z",
+    "FileSize":  522816
+}

@@ -1,0 +1,36 @@
+{
+  "name": "genesisos",
+  "version": "1.0.0",
+  "description": "GenesisOS - Browser-Native Operating System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "echo 'GenesisOS is already built - just run npm start'",
+    "test": "echo 'GenesisOS test suite - coming soon'"
+  },
+  "keywords": [
+    "operating-system",
+    "browser-native",
+    "webgpu",
+    "webassembly",
+    "ai",
+    "desktop",
+    "pwa"
+  ],
+  "author": "GenesisOS Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/genesisos/genesisos.git"
+  },
+  "bugs": {
+    "url": "https://github.com/genesisos/genesisos/issues"
+  },
+  "homepage": "https://genesisos.dev"
+}

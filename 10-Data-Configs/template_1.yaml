@@ -1,0 +1,54 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: AWS Cost Analyzer - 15 lines, $1000s saved
+
+Globals:
+  Function:
+    Timeout: 30
+    Runtime: python3.11
+    Environment:
+      Variables:
+        ENVIRONMENT: production
+
+Resources:
+  CostAnalyzerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: app.handler
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+        RootApi:
+          Type: Api
+          Properties:
+            Path: /
+            Method: ANY
+      Environment:
+        Variables:
+          ENVIRONMENT: production
+
+  CostAnalyzerApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      Cors:
+        AllowMethods: "'*'"
+        AllowHeaders: "'*'"
+        AllowOrigin: "'*'"
+
+Outputs:
+  CostAnalyzerApi:
+    Description: "API Gateway endpoint URL"
+    Value: !Sub "https://${CostAnalyzerApi}.execute-api.${AWS::Region}.amazonaws.com/prod/"
+    Export:
+      Name: CostAnalyzerApiUrl
+  
+  CostAnalyzerFunction:
+    Description: "Cost Analyzer Lambda Function ARN"
+    Value: !GetAtt CostAnalyzerFunction.Arn
+    Export:
+      Name: CostAnalyzerFunctionArn

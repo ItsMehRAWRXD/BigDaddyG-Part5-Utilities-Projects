@@ -1,0 +1,19 @@
+{
+  "C++": {
+    "Extension": ".cpp",
+    "Keywords": [
+      "int",
+      "void",
+      "char",
+      "string",
+      "class",
+      "public",
+      "private",
+      "std::cout",
+      "std::endl"
+    ],
+    "Runtime": "native",
+    "Status": "Pending",
+    "Compiler": "g++"
+  }
+}

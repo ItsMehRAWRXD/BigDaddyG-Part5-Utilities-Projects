@@ -1,0 +1,277 @@
+/* AI Login Dialog */
+.ai-login-dialog,
+.ai-provider-picker {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10003;
+}
+
+.ai-login-content,
+.ai-provider-content {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    width: 600px;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.ai-login-header,
+.ai-provider-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.ai-login-header h3,
+.ai-provider-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.ai-login-close,
+.ai-provider-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 24px;
+    line-height: 24px;
+}
+
+.ai-login-close:hover,
+.ai-provider-close:hover {
+    background: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+.ai-login-body {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.ai-login-description {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.ai-login-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ai-login-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--bg-primary);
+    border-radius: 6px;
+}
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--accent-color);
+    color: white;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.step-text {
+    flex: 1;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.ai-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.ai-btn:hover {
+    background: var(--hover-bg);
+}
+
+.ai-btn.primary {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+    width: 100%;
+}
+
+.ai-btn.primary:hover {
+    background: var(--accent-hover);
+}
+
+.ai-btn.success {
+    background: var(--success-color);
+    border-color: var(--success-color);
+    color: white;
+}
+
+.ai-open-browser {
+    margin: 8px 0;
+}
+
+.ai-token-input,
+.ai-endpoint-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-family: 'Consolas', monospace;
+}
+
+.ai-token-input:focus,
+.ai-endpoint-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.ai-login-footer {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Provider Picker */
+.ai-provider-list {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.ai-provider-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.ai-provider-item:hover {
+    border-color: var(--accent-color);
+}
+
+.ai-provider-item.authenticated {
+    border-color: var(--success-color);
+    background: linear-gradient(135deg, var(--bg-primary) 0%, rgba(137, 209, 133, 0.05) 100%);
+}
+
+.ai-provider-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.ai-provider-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ai-provider-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.ai-provider-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.ai-provider-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.ai-provider-actions .ai-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.ai-disconnect {
+    background: var(--error-color);
+    border-color: var(--error-color);
+    color: white;
+}
+
+.ai-disconnect:hover {
+    opacity: 0.9;
+}
+
+/* Provider Badge in Chat */
+.chat-provider-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.chat-provider-badge:hover {
+    background: var(--hover-bg);
+    border-color: var(--accent-color);
+}
+
+.chat-provider-badge.authenticated {
+    border-color: var(--success-color);
+    color: var(--success-color);
+}
+
+.provider-icon {
+    font-size: 14px;
+}
+

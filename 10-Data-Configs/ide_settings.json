@@ -1,0 +1,167 @@
+{
+  "Editor": {
+    "SyntaxHighlighting": {
+      "CustomColors": {
+        "Functions": "#dcdcaa",
+        "Comments": "#6a9955",
+        "Numbers": "#b5cea8",
+        "Variables": "#9cdcfe",
+        "Strings": "#ce9178",
+        "Keywords": "#569cd6"
+      },
+      "Enabled": true,
+      "Intensity": "High"
+    },
+    "Indentation": {
+      "UseTabs": false,
+      "AutoIndent": true,
+      "Size": 4,
+      "SmartIndent": true
+    },
+    "CodeFolding": {
+      "AutoFold": false,
+      "Enabled": true,
+      "ShowMarkers": true
+    },
+    "AutoComplete": {
+      "Delay": 300,
+      "CaseSensitive": false,
+      "MaxSuggestions": 10,
+      "Enabled": true
+    }
+  },
+  "Appearance": {
+    "FontFamily": "Consolas",
+    "ChameleonText": {
+      "Colors": [
+        "#ff0000",
+        "#00ff00",
+        "#0000ff",
+        "#ffff00",
+        "#ff00ff",
+        "#00ffff"
+      ],
+      "Speed": "Medium",
+      "Enabled": false,
+      "Pattern": "Rainbow"
+    },
+    "Theme": "Dark",
+    "TextColor": "#ffffff",
+    "BackgroundColor": "#1e1e1e",
+    "FontWeight": "Normal",
+    "LineHeight": 1.2,
+    "AccentColor": "#0078d4",
+    "FontSize": 12
+  },
+  "Advanced": {
+    "AgenticBrowser": {
+      "AutoAnalyze": true,
+      "MaxFileSize": 10485760,
+      "DefaultMode": "Ask",
+      "CacheResults": true
+    },
+    "Performance": {
+      "MaxMemoryUsage": 2147483648,
+      "CacheSize": 104857600,
+      "BackgroundProcessing": true,
+      "LazyLoading": true
+    },
+    "Experimental": {
+      "VoiceCommands": false,
+      "GestureControl": false,
+      "AIIntegration": true,
+      "NeuralCompletion": false
+    },
+    "Compiler": {
+      "DebugSymbols": false,
+      "OptimizeOutput": false,
+      "AutoSave": true,
+      "ShowWarnings": true
+    }
+  },
+  "Window": {
+    "Behavior": {
+      "RememberPosition": true,
+      "CloseConfirmation": true,
+      "AutoSave": true,
+      "RememberSize": true
+    },
+    "Position": {
+      "AlwaysOnTop": false,
+      "Maximized": false,
+      "Width": 1200,
+      "X": 100,
+      "Y": 100,
+      "Height": 800
+    }
+  },
+  "Languages": {
+    "C": {
+      "Preferences": {
+        "MaxLineLength": 80,
+        "Style": "K&R"
+      },
+      "Runtime": "native",
+      "Flags": "-Wall -Wextra -std=c99",
+      "Compiler": "gcc"
+    },
+    "JavaScript": {
+      "Preferences": {
+        "MaxLineLength": 100,
+        "Style": "Standard"
+      },
+      "Runtime": "node",
+      "Flags": "--check",
+      "Compiler": "node"
+    },
+    "Python": {
+      "Preferences": {
+        "MaxLineLength": 88,
+        "Style": "PEP8"
+      },
+      "Runtime": "python",
+      "Flags": "-m py_compile",
+      "Compiler": "python"
+    }
+  },
+  "Security": {
+    "LogActivity": true,
+    "AutoSavePasswords": false,
+    "EncryptSettings": true,
+    "SandboxMode": false
+  },
+  "Transparency": {
+    "Tooltips": {
+      "Level": 0.75,
+      "BlurEffect": true,
+      "Enabled": true
+    },
+    "Console": {
+      "Level": 0.85,
+      "BlurEffect": true,
+      "Enabled": true
+    },
+    "Panels": {
+      "Level": 0.9,
+      "BlurEffect": true,
+      "Enabled": true
+    },
+    "MainWindow": {
+      "Level": 0.85,
+      "BlurEffect": true,
+      "Enabled": true
+    },
+    "Menus": {
+      "Level": 0.8,
+      "BlurEffect": true,
+      "Enabled": true
+    }
+  },
+  "Accessibility": {
+    "FocusIndicators": true,
+    "LargeText": false,
+    "ScreenReader": false,
+    "KeyboardNavigation": true,
+    "HighContrast": false
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "xai_template": {
+    "name": "eXplainable AI (XAI) Template System",
+    "version": "1.0.0",
+    "description": "Comprehensive AI model explanation and interpretation system",
+    "supported_languages": ["python", "javascript", "r", "java"],
+    "supported_frameworks": {
+      "python": ["scikit-learn", "tensorflow", "pytorch", "xgboost", "lightgbm"],
+      "javascript": ["tensorflow.js", "ml5.js", "brain.js"],
+      "r": ["caret", "randomForest", "gbm", "xgboost"],
+      "java": ["weka", "deeplearning4j", "smile"]
+    }
+  },
+  "explanation_methods": {
+    "global": [
+      "feature_importance",
+      "permutation_importance", 
+      "shap_global",
+      "pdp_plots",
+      "ice_plots"
+    ],
+    "local": [
+      "shap_values",
+      "lime_explanations",
+      "gradient_based",
+      "attention_weights",
+      "saliency_maps"
+    ]
+  },
+  "visualization": {
+    "plots": [
+      "feature_importance_bar",
+      "shap_waterfall",
+      "shap_summary",
+      "lime_explanation",
+      "pdp_plot",
+      "ice_plot",
+      "correlation_heatmap"
+    ],
+    "output_formats": ["png", "svg", "html", "pdf"],
+    "interactive": true
+  },
+  "model_types": {
+    "classification": {
+      "supported": true,
+      "metrics": ["accuracy", "precision", "recall", "f1", "auc"],
+      "explanations": ["shap", "lime", "permutation"]
+    },
+    "regression": {
+      "supported": true,
+      "metrics": ["mse", "mae", "r2", "rmse"],
+      "explanations": ["shap", "lime", "permutation"]
+    },
+    "deep_learning": {
+      "supported": true,
+      "metrics": ["loss", "accuracy", "custom"],
+      "explanations": ["gradients", "attention", "saliency"]
+    }
+  },
+  "output_configuration": {
+    "reports": {
+      "format": "json",
+      "include_plots": true,
+      "include_data": true,
+      "compression": false
+    },
+    "plots": {
+      "dpi": 300,
+      "format": "png",
+      "size": [10, 6],
+      "style": "seaborn"
+    }
+  },
+  "performance": {
+    "max_samples": 10000,
+    "max_features": 1000,
+    "parallel_processing": true,
+    "memory_limit": "8GB"
+  },
+  "security": {
+    "data_privacy": true,
+    "anonymization": true,
+    "audit_logging": true,
+    "encryption": false
+  },
+  "integration": {
+    "jupyter": true,
+    "streamlit": true,
+    "flask": true,
+    "fastapi": true,
+    "docker": true
+  }
+}

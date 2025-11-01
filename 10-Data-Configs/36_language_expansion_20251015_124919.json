@@ -1,0 +1,657 @@
+{
+  "Scala": {
+    "Extension": ".scala",
+    "Keywords": [
+      "object",
+      "class",
+      "def",
+      "val",
+      "var",
+      "if",
+      "else",
+      "println",
+      "import"
+    ],
+    "Runtime": "scala",
+    "Status": "Pending",
+    "Compiler": "scalac"
+  },
+  "Swift": {
+    "Extension": ".swift",
+    "Keywords": [
+      "func",
+      "var",
+      "let",
+      "if",
+      "else",
+      "for",
+      "while",
+      "print",
+      "class",
+      "struct"
+    ],
+    "Runtime": "swift",
+    "Status": "Pending",
+    "Compiler": "swiftc"
+  },
+  "Cobol": {
+    "Extension": ".cbl",
+    "Keywords": [
+      "IDENTIFICATION",
+      "DIVISION",
+      "PROGRAM-ID",
+      "DISPLAY",
+      "STOP",
+      "RUN"
+    ],
+    "Runtime": "native",
+    "Status": "Pending",
+    "Compiler": "cobc"
+  },
+  "Elixir": {
+    "Extension": ".ex",
+    "Keywords": [
+      "defmodule",
+      "def",
+      "if",
+      "else",
+      "for",
+      "while",
+      "IO.puts",
+      "use"
+    ],
+    "Runtime": "elixir",
+    "Status": "Pending",
+    "Compiler": "elixir"
+  },
+  "PHP": {
+    "Extension": ".php",
+    "Keywords": [
+      "<?php",
+      "function",
+      "if",
+      "else",
+      "for",
+      "while",
+      "echo",
+      "class",
+      "require"
+    ],
+    "Runtime": "php",
+    "Status": "Pending",
+    "Compiler": "php"
+  },
+  "Haskell": {
+    "Extension": ".hs",
+    "Keywords": [
+      "module",
+      "where",
+      "let",
+      "in",
+      "if",
+      "then",
+      "else",
+      "main",
+      "putStrLn"
+    ],
+    "Runtime": "ghc",
+    "Status": "Pending",
+    "Compiler": "ghc"
+  },
+  "JavaScript": {
+    "Extension": ".js",
+    "Keywords": [
+      "function",
+      "var",
+      "let",
+      "const",
+      "if",
+      "else",
+      "for",
+      "while",
+      "console.log"
+    ],
+    "Runtime": "node",
+    "Status": "Working",
+    "Compiler": "node"
+  },
+  "Kotlin": {
+    "Extension": ".kt",
+    "Keywords": [
+      "fun",
+      "val",
+      "var",
+      "if",
+      "else",
+      "for",
+      "while",
+      "println",
+      "class"
+    ],
+    "Runtime": "kotlin",
+    "Status": "Pending",
+    "Compiler": "kotlinc"
+  },
+  "Go": {
+    "Extension": ".go",
+    "Keywords": [
+      "package",
+      "func",
+      "var",
+      "const",
+      "if",
+      "else",
+      "for",
+      "range",
+      "fmt.Println"
+    ],
+    "Runtime": "go",
+    "Status": "Working",
+    "Compiler": "go"
+  },
+  "Ruby": {
+    "Extension": ".rb",
+    "Keywords": [
+      "def",
+      "end",
+      "if",
+      "else",
+      "for",
+      "while",
+      "puts",
+      "class",
+      "require"
+    ],
+    "Runtime": "ruby",
+    "Status": "Pending",
+    "Compiler": "ruby"
+  },
+  "SQL": {
+    "Extension": ".sql",
+    "Keywords": [
+      "SELECT",
+      "FROM",
+      "WHERE",
+      "INSERT",
+      "UPDATE",
+      "DELETE",
+      "CREATE",
+      "TABLE"
+    ],
+    "Runtime": "database",
+    "Status": "Pending",
+    "Compiler": "sql"
+  },
+  "HTML": {
+    "Extension": ".html",
+    "Keywords": [
+      "<!DOCTYPE>",
+      "<html>",
+      "<head>",
+      "<body>",
+      "<div>",
+      "<span>",
+      "<script>"
+    ],
+    "Runtime": "browser",
+    "Status": "Pending",
+    "Compiler": "browser"
+  },
+  "F#": {
+    "Extension": ".fs",
+    "Keywords": [
+      "module",
+      "let",
+      "if",
+      "then",
+      "else",
+      "for",
+      "while",
+      "printfn",
+      "open"
+    ],
+    "Runtime": "dotnet",
+    "Status": "Pending",
+    "Compiler": "fsc"
+  },
+  "Nim": {
+    "Extension": ".nim",
+    "Keywords": [
+      "proc",
+      "var",
+      "let",
+      "if",
+      "else",
+      "for",
+      "while",
+      "echo",
+      "import"
+    ],
+    "Runtime": "nim",
+    "Status": "Pending",
+    "Compiler": "nim"
+  },
+  "YAML": {
+    "Extension": ".yml",
+    "Keywords": [
+      "version",
+      "name",
+      "description",
+      "dependencies",
+      "scripts",
+      "env"
+    ],
+    "Runtime": "parser",
+    "Status": "Pending",
+    "Compiler": "yaml"
+  },
+  "TypeScript": {
+    "Extension": ".ts",
+    "Keywords": [
+      "interface",
+      "class",
+      "function",
+      "let",
+      "const",
+      "if",
+      "else",
+      "console.log"
+    ],
+    "Runtime": "node",
+    "Status": "Pending",
+    "Compiler": "tsc"
+  },
+  "PowerShell": {
+    "Extension": ".ps1",
+    "Keywords": [
+      "function",
+      "param",
+      "if",
+      "else",
+      "foreach",
+      "while",
+      "switch",
+      "return",
+      "Write-Host"
+    ],
+    "Runtime": "powershell",
+    "Status": "Working",
+    "Compiler": "powershell"
+  },
+  "MATLAB": {
+    "Extension": ".m",
+    "Keywords": [
+      "function",
+      "end",
+      "if",
+      "else",
+      "for",
+      "while",
+      "disp",
+      "fprintf",
+      "plot"
+    ],
+    "Runtime": "matlab",
+    "Status": "Pending",
+    "Compiler": "matlab"
+  },
+  "C": {
+    "Extension": ".c",
+    "Keywords": [
+      "int",
+      "void",
+      "char",
+      "return",
+      "if",
+      "else",
+      "while",
+      "for",
+      "main",
+      "printf",
+      "scanf"
+    ],
+    "Runtime": "native",
+    "Status": "Working",
+    "Compiler": "gcc"
+  },
+  "Julia": {
+    "Extension": ".jl",
+    "Keywords": [
+      "function",
+      "if",
+      "else",
+      "for",
+      "while",
+      "println",
+      "using",
+      "module"
+    ],
+    "Runtime": "julia",
+    "Status": "Pending",
+    "Compiler": "julia"
+  },
+  "Lua": {
+    "Extension": ".lua",
+    "Keywords": [
+      "function",
+      "if",
+      "then",
+      "else",
+      "for",
+      "while",
+      "print",
+      "local",
+      "end"
+    ],
+    "Runtime": "lua",
+    "Status": "Pending",
+    "Compiler": "luac"
+  },
+  "Assembly": {
+    "Extension": ".asm",
+    "Keywords": [
+      "mov",
+      "add",
+      "sub",
+      "jmp",
+      "call",
+      "ret",
+      "push",
+      "pop",
+      "int"
+    ],
+    "Runtime": "native",
+    "Status": "Pending",
+    "Compiler": "nasm"
+  },
+  "Perl": {
+    "Extension": ".pl",
+    "Keywords": [
+      "sub",
+      "my",
+      "if",
+      "else",
+      "for",
+      "while",
+      "print",
+      "use",
+      "package"
+    ],
+    "Runtime": "perl",
+    "Status": "Pending",
+    "Compiler": "perl"
+  },
+  "C++": {
+    "Extension": ".cpp",
+    "Keywords": [
+      "int",
+      "void",
+      "char",
+      "string",
+      "class",
+      "public",
+      "private",
+      "std::cout",
+      "std::endl"
+    ],
+    "Runtime": "native",
+    "Status": "Pending",
+    "Compiler": "g++"
+  },
+  "T-SQL": {
+    "Extension": ".tsql",
+    "Keywords": [
+      "DECLARE",
+      "BEGIN",
+      "END",
+      "IF",
+      "ELSE",
+      "FOR",
+      "WHILE",
+      "PRINT",
+      "SELECT"
+    ],
+    "Runtime": "sqlserver",
+    "Status": "Pending",
+    "Compiler": "tsql"
+  },
+  "XML": {
+    "Extension": ".xml",
+    "Keywords": [
+      "<?xml",
+      "<root>",
+      "<element>",
+      "<attribute>",
+      "</element>",
+      "</root>"
+    ],
+    "Runtime": "parser",
+    "Status": "Pending",
+    "Compiler": "xml"
+  },
+  "Objective-C": {
+    "Extension": ".m",
+    "Keywords": [
+      "@interface",
+      "@implementation",
+      "NSLog",
+      "NSString",
+      "NSObject"
+    ],
+    "Runtime": "native",
+    "Status": "Pending",
+    "Compiler": "clang"
+  },
+  "Ada": {
+    "Extension": ".adb",
+    "Keywords": [
+      "with",
+      "use",
+      "procedure",
+      "is",
+      "begin",
+      "end",
+      "Put_Line",
+      "Ada.Text_IO"
+    ],
+    "Runtime": "native",
+    "Status": "Pending",
+    "Compiler": "gnat"
+  },
+  "C#": {
+    "Extension": ".cs",
+    "Keywords": [
+      "using",
+      "namespace",
+      "class",
+      "public",
+      "static",
+      "void",
+      "Console.WriteLine"
+    ],
+    "Runtime": "dotnet",
+    "Status": "Pending",
+    "Compiler": "csc"
+  },
+  "Java": {
+    "Extension": ".java",
+    "Keywords": [
+      "public",
+      "private",
+      "class",
+      "static",
+      "void",
+      "int",
+      "String",
+      "System.out.println"
+    ],
+    "Runtime": "java",
+    "Status": "Working",
+    "Compiler": "javac"
+  },
+  "PL/SQL": {
+    "Extension": ".pls",
+    "Keywords": [
+      "DECLARE",
+      "BEGIN",
+      "END",
+      "IF",
+      "THEN",
+      "ELSE",
+      "FOR",
+      "WHILE",
+      "DBMS_OUTPUT"
+    ],
+    "Runtime": "oracle",
+    "Status": "Pending",
+    "Compiler": "plsql"
+  },
+  "R": {
+    "Extension": ".r",
+    "Keywords": [
+      "function",
+      "if",
+      "else",
+      "for",
+      "while",
+      "print",
+      "cat",
+      "library"
+    ],
+    "Runtime": "r",
+    "Status": "Pending",
+    "Compiler": "r"
+  },
+  "Bash": {
+    "Extension": ".sh",
+    "Keywords": [
+      "#!/bin/bash",
+      "if",
+      "then",
+      "else",
+      "for",
+      "while",
+      "echo",
+      "function"
+    ],
+    "Runtime": "bash",
+    "Status": "Pending",
+    "Compiler": "bash"
+  },
+  "Clojure": {
+    "Extension": ".clj",
+    "Keywords": [
+      "defn",
+      "def",
+      "if",
+      "when",
+      "for",
+      "while",
+      "println",
+      "ns"
+    ],
+    "Runtime": "clojure",
+    "Status": "Pending",
+    "Compiler": "clojure"
+  },
+  "Fortran": {
+    "Extension": ".f90",
+    "Keywords": [
+      "program",
+      "end",
+      "if",
+      "then",
+      "else",
+      "do",
+      "print",
+      "implicit",
+      "none"
+    ],
+    "Runtime": "native",
+    "Status": "Pending",
+    "Compiler": "gfortran"
+  },
+  "Dart": {
+    "Extension": ".dart",
+    "Keywords": [
+      "void",
+      "main",
+      "if",
+      "else",
+      "for",
+      "while",
+      "print",
+      "class",
+      "extends"
+    ],
+    "Runtime": "dart",
+    "Status": "Pending",
+    "Compiler": "dart"
+  },
+  "Python": {
+    "Extension": ".py",
+    "Keywords": [
+      "def",
+      "class",
+      "if",
+      "else",
+      "for",
+      "while",
+      "import",
+      "return",
+      "print"
+    ],
+    "Runtime": "python",
+    "Status": "Working",
+    "Compiler": "python"
+  },
+  "Erlang": {
+    "Extension": ".erl",
+    "Keywords": [
+      "module",
+      "export",
+      "when",
+      "if",
+      "case",
+      "of",
+      "io:format",
+      "end"
+    ],
+    "Runtime": "erl",
+    "Status": "Pending",
+    "Compiler": "erlc"
+  },
+  "Rust": {
+    "Extension": ".rs",
+    "Keywords": [
+      "fn",
+      "let",
+      "mut",
+      "if",
+      "else",
+      "for",
+      "while",
+      "match",
+      "println!"
+    ],
+    "Runtime": "cargo",
+    "Status": "Working",
+    "Compiler": "rustc"
+  },
+  "CSS": {
+    "Extension": ".css",
+    "Keywords": [
+      "body",
+      "div",
+      "span",
+      "color",
+      "background",
+      "font-size",
+      "margin",
+      "padding"
+    ],
+    "Runtime": "browser",
+    "Status": "Pending",
+    "Compiler": "css"
+  }
+}

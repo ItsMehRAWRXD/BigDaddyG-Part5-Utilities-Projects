@@ -1,0 +1,11 @@
+version = 0.1
+[default]
+[default.global.parameters]
+stack_name = "aws-cost-analyzer"
+s3_bucket = "aws-sam-cli-managed-default-samclisourcebucket-xxxxxxxxx"
+s3_prefix = "aws-cost-analyzer"
+region = "us-east-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "Environment=production"
+image_repositories = []

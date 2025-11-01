@@ -1,0 +1,12 @@
+{
+    "terminal.integrated.env.windows": {
+        "PATH": "D:\\UniversalCompiler\\bin;${env:PATH}"
+    },
+    "C_Cpp.default.compilerPath": "D:/UniversalCompiler/bin/ucc.bat",
+    "files.associations": {
+        "*.plang": "c",
+        "*.ts": "cpp"
+    },
+    "git.ignoreLimitWarning": true,
+    "C_Cpp.errorSquiggles": "disabled"
+}

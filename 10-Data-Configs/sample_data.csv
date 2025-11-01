@@ -1,0 +1,9 @@
+Service,Product,Usage Type,Cost,Region,Date
+Amazon Elastic Compute Cloud,EC2-Instance,t2.micro,45.67,us-east-1,2024-01-01
+Amazon Simple Storage Service,S3-Storage,Standard,23.45,us-east-1,2024-01-01
+Amazon Relational Database Service,RDS-Database,db.t2.micro,67.89,us-east-1,2024-01-01
+AWS Lambda,Lambda-Requests,Request,12.34,us-east-1,2024-01-01
+Amazon CloudFront,CloudFront-DataTransfer,DataTransfer-Out,8.90,us-east-1,2024-01-01
+Amazon Route 53,Route53-HostedZone,HostedZone,0.50,us-east-1,2024-01-01
+Amazon CloudWatch,CloudWatch-Logs,Logs,5.67,us-east-1,2024-01-01
+Amazon Simple Notification Service,SNS-Requests,Request,2.34,us-east-1,2024-01-01

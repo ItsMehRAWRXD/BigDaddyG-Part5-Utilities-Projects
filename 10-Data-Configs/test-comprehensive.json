@@ -1,0 +1,9 @@
+{
+  "model": "bigdaddyg:latest",
+  "messages": [
+    {
+      "role": "user",
+      "content": "I need help with x86 assembly optimization. Can you analyze this code and suggest improvements? Here's a simple loop:\n\nmov ecx, 100\nloop_start:\n  add eax, ebx\n  dec ecx\n  jnz loop_start\n\nPlease provide detailed analysis with optimization suggestions."
+    }
+  ]
+}

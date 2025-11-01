@@ -1,0 +1,10 @@
+{
+  "how do i use async await?": {
+    "answer": "Use async before function, await before promises:\n\nasync function test() {\n  const result = await promise;\n}",
+    "from": "claude"
+  },
+  "what is a promise in javascript?": {
+    "answer": "A Promise is an object representing eventual completion or failure of an async operation.",
+    "from": "gpt"
+  }
+}

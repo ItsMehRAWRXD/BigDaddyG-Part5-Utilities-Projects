@@ -1,0 +1,27 @@
+{
+  "name": "aws-enhanced-ide",
+  "version": "1.0.0",
+  "description": "AWS Enhanced IDE with real AWS SDK integration",
+  "main": "index.html",
+  "scripts": {
+    "install-aws": "npm install",
+    "test": "node test-aws-integration.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-ec2": "^3.490.0",
+    "@aws-sdk/client-s3": "^3.490.0",
+    "@aws-sdk/client-lambda": "^3.490.0",
+    "@aws-sdk/client-dynamodb": "^3.490.0",
+    "@aws-sdk/client-cloudwatch": "^3.490.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.490.0",
+    "@aws-sdk/client-iam": "^3.490.0",
+    "@aws-sdk/client-cloudformation": "^3.490.0",
+    "@aws-sdk/client-cost-explorer": "^3.490.0",
+    "@aws-sdk/client-securityhub": "^3.490.0",
+    "@aws-sdk/client-sts": "^3.490.0"
+  },
+  "devDependencies": {},
+  "keywords": ["aws", "ide", "bedrock", "ai"],
+  "author": "",
+  "license": "MIT"
+}

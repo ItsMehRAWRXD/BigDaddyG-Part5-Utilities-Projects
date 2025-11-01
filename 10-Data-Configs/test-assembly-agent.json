@@ -1,0 +1,9 @@
+{
+  "model": "bigdaddyg-assembly",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hello! Are you working in agentic mode now? Can you help me with assembly language programming?"
+    }
+  ]
+}

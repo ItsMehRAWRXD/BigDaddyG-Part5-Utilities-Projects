@@ -1,0 +1,17 @@
+[
+  {
+    "key": "ctrl+v",
+    "command": "workbench.action.chat.paste",
+    "when": "inChat && !editorFocus"
+  },
+  {
+    "key": "ctrl+v",
+    "command": "editor.action.clipboardPasteAction",
+    "when": "editorFocus"
+  },
+  {
+    "key": "ctrl+shift+v",
+    "command": "workbench.action.chat.paste",
+    "when": "inChat"
+  }
+]

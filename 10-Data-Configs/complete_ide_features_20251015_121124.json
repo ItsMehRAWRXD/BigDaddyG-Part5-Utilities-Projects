@@ -1,0 +1,78 @@
+{
+  "Languages": {
+    "Java": {
+      "Extension": ".java",
+      "Keywords": [
+        "public",
+        "private",
+        "class",
+        "static",
+        "void",
+        "int",
+        "String"
+      ],
+      "Runtime": "java",
+      "Compiler": "javac"
+    },
+    "Rust": {
+      "Extension": ".rs",
+      "Keywords": [
+        "fn",
+        "let",
+        "mut",
+        "if",
+        "else",
+        "for",
+        "while",
+        "match"
+      ],
+      "Runtime": "cargo",
+      "Compiler": "rustc"
+    },
+    "JavaScript": {
+      "Extension": ".js",
+      "Keywords": [
+        "function",
+        "var",
+        "let",
+        "const",
+        "if",
+        "else",
+        "for",
+        "while"
+      ],
+      "Runtime": "node",
+      "Compiler": "node"
+    },
+    "Go": {
+      "Extension": ".go",
+      "Keywords": [
+        "package",
+        "func",
+        "var",
+        "const",
+        "if",
+        "else",
+        "for",
+        "range"
+      ],
+      "Runtime": "go",
+      "Compiler": "go"
+    },
+    "Python": {
+      "Extension": ".py",
+      "Keywords": [
+        "def",
+        "class",
+        "if",
+        "else",
+        "for",
+        "while",
+        "import",
+        "return"
+      ],
+      "Runtime": "python",
+      "Compiler": "python"
+    }
+  }
+}

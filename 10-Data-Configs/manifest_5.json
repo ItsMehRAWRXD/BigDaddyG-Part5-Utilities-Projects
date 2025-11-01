@@ -1,0 +1,16 @@
+{
+  "id": "settings",
+  "name": "Settings",
+  "description": "System settings and configuration",
+  "version": "1.0.0",
+  "icon": "⚙️",
+  "category": "system",
+  "permissions": {
+    "fs": ["/home/*"],
+    "proc": false,
+    "net": false,
+    "ai": false
+  },
+  "main": "main.js",
+  "type": "app"
+}

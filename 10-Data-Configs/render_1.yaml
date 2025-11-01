@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: aws-cost-analyzer-saas
+    env: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: AUTH0_DOMAIN
+        value: your-domain.auth0.com
+      - key: AUTH0_CLIENT_ID
+        value: your-client-id
+      - key: AUTH0_CLIENT_SECRET
+        value: your-client-secret
+      - key: AUTH0_AUDIENCE
+        value: your-api-audience
+      - key: STRIPE_SECRET_KEY
+        value: sk_live_your_stripe_secret_key
+      - key: STRIPE_PUBLISHABLE_KEY
+        value: pk_live_your_stripe_publishable_key
+      - key: STRIPE_WEBHOOK_SECRET
+        value: whsec_your_webhook_secret
+      - key: SECRET_KEY
+        value: your-secret-key-here

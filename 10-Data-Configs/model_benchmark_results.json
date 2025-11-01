@@ -1,0 +1,98 @@
+﻿{
+    "Code-Llama":  {
+                       "tps":  0,
+                       "success_rate":  0,
+                       "duration":  20.447424899999998,
+                       "errors":  5,
+                       "endpoint":  "localhost:3003/chat/codellama",
+                       "operations":  0
+                   },
+    "Mistral":  {
+                    "tps":  0,
+                    "success_rate":  0,
+                    "duration":  20.4208016,
+                    "errors":  5,
+                    "endpoint":  "localhost:3003/chat/mistral",
+                    "operations":  0
+                },
+    "StarCoder":  {
+                      "tps":  0,
+                      "success_rate":  0,
+                      "duration":  20.398598399999997,
+                      "errors":  5,
+                      "endpoint":  "localhost:3003/chat/starcoder",
+                      "operations":  0
+                  },
+    "BigDaddyG":  {
+                      "tps":  0,
+                      "success_rate":  0,
+                      "duration":  20.3745095,
+                      "errors":  5,
+                      "endpoint":  "localhost:3003/chat/bigdaddyg",
+                      "operations":  0
+                  },
+    "Claude-3":  {
+                     "tps":  0,
+                     "success_rate":  0,
+                     "duration":  20.3933787,
+                     "errors":  5,
+                     "endpoint":  "localhost:3003/chat/claude",
+                     "operations":  0
+                 },
+    "GPT-4":  {
+                  "tps":  0,
+                  "success_rate":  0,
+                  "duration":  20.434075099999998,
+                  "errors":  5,
+                  "endpoint":  "localhost:3003/chat/chatgpt",
+                  "operations":  0
+              },
+    "LLaMA-3":  {
+                    "tps":  0,
+                    "success_rate":  0,
+                    "duration":  20.4004871,
+                    "errors":  5,
+                    "endpoint":  "localhost:3003/chat/llama3",
+                    "operations":  0
+                },
+    "Gemini-Pro":  {
+                       "tps":  0,
+                       "success_rate":  0,
+                       "duration":  20.3776105,
+                       "errors":  5,
+                       "endpoint":  "localhost:3003/chat/gemini",
+                       "operations":  0
+                   },
+    "WizardCoder":  {
+                        "tps":  0,
+                        "success_rate":  0,
+                        "duration":  20.3545281,
+                        "errors":  5,
+                        "endpoint":  "localhost:3003/chat/wizardcoder",
+                        "operations":  0
+                    },
+    "Mixtral":  {
+                    "tps":  0,
+                    "success_rate":  0,
+                    "duration":  20.4143169,
+                    "errors":  5,
+                    "endpoint":  "localhost:3003/chat/mixtral",
+                    "operations":  0
+                },
+    "DeepSeek":  {
+                     "tps":  0,
+                     "success_rate":  0,
+                     "duration":  20.4773431,
+                     "errors":  5,
+                     "endpoint":  "localhost:3003/chat/deepseek",
+                     "operations":  0
+                 },
+    "Qwen":  {
+                 "tps":  0,
+                 "success_rate":  0,
+                 "duration":  20.3608045,
+                 "errors":  5,
+                 "endpoint":  "localhost:3003/chat/qwen",
+                 "operations":  0
+             }
+}

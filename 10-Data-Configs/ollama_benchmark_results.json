@@ -1,0 +1,98 @@
+﻿{
+    "Mistral-7B":  {
+                       "tps":  0.064002156753211886,
+                       "success_rate":  100,
+                       "duration":  46.8734204,
+                       "errors":  0,
+                       "model_id":  "mistral:7b",
+                       "operations":  3
+                   },
+    "GPT-OSS":  {
+                    "tps":  0.065484025314997862,
+                    "success_rate":  100,
+                    "duration":  45.8126999,
+                    "errors":  0,
+                    "model_id":  "gpt-oss:latest",
+                    "operations":  3
+                },
+    "BigDaddyG":  {
+                      "tps":  0.069879534484157332,
+                      "success_rate":  100,
+                      "duration":  42.9310244,
+                      "errors":  0,
+                      "model_id":  "bigdaddyg:latest",
+                      "operations":  3
+                  },
+    "Qwen2.5-Coder-7B":  {
+                             "tps":  0.097634735715609391,
+                             "success_rate":  100,
+                             "duration":  30.726769299999997,
+                             "errors":  0,
+                             "model_id":  "qwen2.5-coder:7b",
+                             "operations":  3
+                         },
+    "Llama3.2-3B":  {
+                        "tps":  0.28233218544281891,
+                        "success_rate":  100,
+                        "duration":  10.6257811,
+                        "errors":  0,
+                        "model_id":  "llama3.2:3b",
+                        "operations":  3
+                    },
+    "Llama3.1":  {
+                     "tps":  0.046050964756198909,
+                     "success_rate":  100,
+                     "duration":  65.145215,
+                     "errors":  0,
+                     "model_id":  "llama3.1:latest",
+                     "operations":  3
+                 },
+    "Llama2-70B":  {
+                       "tps":  0,
+                       "success_rate":  0,
+                       "duration":  180.035853,
+                       "errors":  3,
+                       "model_id":  "llama2:70b",
+                       "operations":  0
+                   },
+    "Phi3-Mini":  {
+                      "tps":  0.073730622996287368,
+                      "success_rate":  100,
+                      "duration":  40.6886566,
+                      "errors":  0,
+                      "model_id":  "phi3:mini",
+                      "operations":  3
+                  },
+    "Qwen2.5-7B":  {
+                       "tps":  0.077956231863401462,
+                       "success_rate":  100,
+                       "duration":  38.483132499999996,
+                       "errors":  0,
+                       "model_id":  "qwen2.5:7b",
+                       "operations":  3
+                   },
+    "Gemma2":  {
+                   "tps":  0.044283017755696659,
+                   "success_rate":  100,
+                   "duration":  67.7460605,
+                   "errors":  0,
+                   "model_id":  "gemma2:latest",
+                   "operations":  3
+               },
+    "DeepSeek-R1":  {
+                        "tps":  0.015389911053008725,
+                        "success_rate":  66.666666666666657,
+                        "duration":  129.955267,
+                        "errors":  1,
+                        "model_id":  "deepseek-r1:latest",
+                        "operations":  2
+                    },
+    "DeepSeek-Coder-6.7B":  {
+                                "tps":  0.064103513738591356,
+                                "success_rate":  100,
+                                "duration":  46.799306699999995,
+                                "errors":  0,
+                                "model_id":  "deepseek-coder:6.7b",
+                                "operations":  3
+                            }
+}

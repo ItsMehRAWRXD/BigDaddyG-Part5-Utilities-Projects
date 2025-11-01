@@ -1,0 +1,14 @@
+{
+  "aG93IGRvIGkgY2F0Y2ggZXJyb3JzIGluIGFzeW5jIGphdmFzY3": {
+    "response": "**Error Solution: timeout**\n\nIncrease timeout setting, check network connection, optimize query performance, add retry logic",
+    "timestamp": 1759790293384
+  },
+  "YmluYXJ5IHNlYXJjaCBhbGdvcml0aG0gaW1wbGVtZW50YXRpb2": {
+    "response": "**algorithms**\n\nSort: O(n log n), Search: O(log n) binary, O(n) linear. Hash tables: O(1) average.",
+    "timestamp": 1759790293386
+  },
+  "d2hhdCBhcmUgcmVhY3QgaG9va3M/": {
+    "response": "**react**\n\n**Basics**: Components, Props, State, Hooks (useState, useEffect), JSX syntax\n\n**Hooks**: useState for state, useEffect for side effects, useContext for global state, useMemo for optimization\n\n**Snippets**:\n• component: `function MyComponent() { return <div>Hello</div>; }`\n• useState: `const [state, setState] = useState(initialValue);`\n• useEffect: `useEffect(() => { /* effect */ return () => { /* cleanup */ }; }, [deps]);`\n",
+    "timestamp": 1759790293389
+  }
+}

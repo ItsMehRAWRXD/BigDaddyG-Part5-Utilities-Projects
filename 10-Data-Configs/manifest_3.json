@@ -1,0 +1,16 @@
+{
+  "id": "editor",
+  "name": "Code Editor",
+  "description": "Text and code editor",
+  "version": "1.0.0",
+  "icon": "⚡",
+  "category": "development",
+  "permissions": {
+    "fs": ["/home/*", "/tmp/*"],
+    "proc": false,
+    "net": false,
+    "ai": true
+  },
+  "main": "main.js",
+  "type": "app"
+}

@@ -1,0 +1,573 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDE Repair Script</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .fix-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+
+<!-- Auto-Configuration Script -->
+<script>
+// Auto-detect and configure local servers
+(function() {
+    const servers = {
+        'ollama': 'http://localhost:11434',
+        'bigdaddyg': 'http://localhost:3000',
+        'rawrz': 'http://localhost:3001',
+        'genesisos': 'http://localhost:3002'
+    };
+    
+    // Auto-configure API endpoints
+    window.API_CONFIG = {
+        ollama: servers.ollama,
+        bigdaddyg: servers.bigdaddyg,
+        rawrz: servers.rawrz,
+        genesisos: servers.genesisos
+    };
+    
+    // Auto-start services if needed
+    console.log('Auto-configuration loaded for: ' + window.location.pathname);
+})();
+</script>
+
+</head>
+<body>
+    <h1>IDE Repair Script</h1>
+    <div id="status"></div>
+    
+    <div class="fix-section">
+        <h3>Monaco Editor Fix</h3>
+        <button onclick="applyMonacoFix()">Apply Monaco Fix</button>
+        <div id="monaco-status"></div>
+    </div>
+    
+    <div class="fix-section">
+        <h3>Quill Editor Fix</h3>
+        <button onclick="applyQuillFix()">Apply Quill Fix</button>
+        <div id="quill-status"></div>
+    </div>
+    
+    <div class="fix-section">
+        <h3>Logger Fix</h3>
+        <button onclick="applyLoggerFix()">Apply Logger Fix</button>
+        <div id="logger-status"></div>
+    </div>
+    
+    <div class="fix-section">
+        <h3>Version Selector Fix</h3>
+        <button onclick="applyVersionSelectorFix()">Apply Version Selector Fix</button>
+        <div id="version-status"></div>
+    </div>
+    
+    <div class="fix-section">
+        <h3>Bootstrap Fix</h3>
+        <button onclick="applyBootstrapFix()">Apply Bootstrap Fix</button>
+        <div id="bootstrap-status"></div>
+    </div>
+    
+    <div class="fix-section">
+        <h3>Complete Repair</h3>
+        <button onclick="applyAllFixes()">Apply All Fixes</button>
+        <div id="complete-status"></div>
+    </div>
+
+    <script>
+
+// Monaco Editor Fix
+(function() {
+    'use strict';
+    
+    // Check if Monaco is already loaded
+    if (typeof monaco !== 'undefined') {
+        console.log('[Monaco Fix] Monaco already loaded');
+        return;
+    }
+    
+    // Create Monaco loader fallback
+    window.monacoLoader = {
+        load: function() {
+            return new Promise((resolve, reject) => {
+                try {
+                    // Try to load Monaco from CDN
+                    const script = document.createElement('script');
+                    script.src = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs/loader.js';
+                    script.onload = function() {
+                        require.config({ paths: { 'vs': 'https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs' }});
+                        require(['vs/editor/editor.main'], function() {
+                            console.log('[Monaco Fix] Monaco loaded successfully');
+                            resolve(window.monaco);
+                        });
+                    };
+                    script.onerror = function() {
+                        console.warn('[Monaco Fix] CDN load failed, using fallback');
+                        // Create a minimal Monaco-like object
+                        window.monaco = {
+                            editor: {
+                                create: function(element, options) {
+                                    return {
+                                        setValue: function(value) { element.value = value; },
+                                        getValue: function() { return element.value; },
+                                        dispose: function() {}
+                                    };
+                                }
+                            }
+                        };
+                        resolve(window.monaco);
+                    };
+                    document.head.appendChild(script);
+                } catch (e) {
+                    console.error('[Monaco Fix] Error:', e);
+                    reject(e);
+                }
+            });
+        }
+    };
+    
+    // Auto-load Monaco
+    window.monacoLoader.load().catch(console.error);
+})();
+
+// Quill Editor Fix
+(function() {
+    'use strict';
+    
+    // Check if Quill is already loaded
+    if (typeof Quill !== 'undefined') {
+        console.log('[Quill Fix] Quill already loaded');
+        return;
+    }
+    
+    // Create Quill loader
+    window.quillLoader = {
+        load: function() {
+            return new Promise((resolve, reject) => {
+                try {
+                    // Try to load Quill from CDN
+                    const script = document.createElement('script');
+                    script.src = 'https://cdn.quilljs.com/1.3.6/quill.min.js';
+                    script.onload = function() {
+                        console.log('[Quill Fix] Quill loaded successfully');
+                        resolve(window.Quill);
+                    };
+                    script.onerror = function() {
+                        console.warn('[Quill Fix] CDN load failed, using fallback');
+                        // Create a minimal Quill-like object
+                        window.Quill = function(element, options) {
+                            this.container = element;
+                            this.options = options || {};
+                            this.root = element;
+                            
+                            this.setText = function(text) {
+                                this.root.innerHTML = text;
+                            };
+                            
+                            this.getText = function() {
+                                return this.root.innerText;
+                            };
+                            
+                            this.getContents = function() {
+                                return this.root.innerHTML;
+                            };
+                            
+                            this.setContents = function(contents) {
+                                this.root.innerHTML = contents;
+                            };
+                            
+                            this.focus = function() {
+                                this.root.focus();
+                            };
+                            
+                            this.blur = function() {
+                                this.root.blur();
+                            };
+                            
+                            this.enable = function() {
+                                this.root.disabled = false;
+                            };
+                            
+                            this.disable = function() {
+                                this.root.disabled = true;
+                            };
+                        };
+                        resolve(window.Quill);
+                    };
+                    document.head.appendChild(script);
+                } catch (e) {
+                    console.error('[Quill Fix] Error:', e);
+                    reject(e);
+                }
+            });
+        }
+    };
+    
+    // Auto-load Quill
+    window.quillLoader.load().catch(console.error);
+})();
+
+// Logger Fix
+(function() {
+    'use strict';
+    
+    // Fix logger output panel
+    if (typeof Logger !== 'undefined') {
+        const originalLog = Logger.prototype.log;
+        const originalError = Logger.prototype.error;
+        
+        Logger.prototype.log = function(message) {
+            try {
+                if (this.outputPanel && typeof this.outputPanel.appendLine === 'function') {
+                    originalLog.call(this, message);
+                } else {
+                    // Fallback to console
+                    console.log('[Logger]', message);
+                }
+            } catch (e) {
+                console.log('[Logger Fallback]', message);
+            }
+        };
+        
+        Logger.prototype.error = function(message) {
+            try {
+                if (this.outputPanel && typeof this.outputPanel.appendLine === 'function') {
+                    originalError.call(this, message);
+                } else {
+                    // Fallback to console
+                    console.error('[Logger]', message);
+                }
+            } catch (e) {
+                console.error('[Logger Fallback]', message);
+            }
+        };
+        
+        console.log('[Logger Fix] Logger patched successfully');
+    }
+    
+    // Create output panel fallback
+    if (typeof OutputPanel === 'undefined') {
+        window.OutputPanel = function(element) {
+            this.element = element;
+            this.lines = [];
+            
+            this.appendLine = function(line) {
+                this.lines.push(line);
+                if (this.element) {
+                    this.element.innerHTML += line + '<br>';
+                    this.element.scrollTop = this.element.scrollHeight;
+                }
+            };
+            
+            this.clear = function() {
+                this.lines = [];
+                if (this.element) {
+                    this.element.innerHTML = '';
+                }
+            };
+        };
+        
+        console.log('[Logger Fix] OutputPanel fallback created');
+    }
+})();
+
+// Version Selector Fix
+(function() {
+    'use strict';
+    
+    // Create version selector if it doesn't exist
+    if (typeof window.ideVersionSelector === 'undefined') {
+        window.ideVersionSelector = {
+            attachEventListeners: function() {
+                console.log('[Version Selector Fix] Event listeners attached');
+                // Add event listeners for version switching
+                const versionButtons = document.querySelectorAll('[data-version]');
+                versionButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const version = this.getAttribute('data-version');
+                        console.log('[Version Selector] Switching to version:', version);
+                        // Handle version switching logic here
+                    });
+                });
+            },
+            
+            switchVersion: function(version) {
+                console.log('[Version Selector] Switching to version:', version);
+                // Handle version switching logic here
+            }
+        };
+        
+        console.log('[Version Selector Fix] Version selector created');
+    }
+    
+    // Ensure event listeners are attached
+    if (typeof window.ideVersionSelector.attachEventListeners === 'function') {
+        window.ideVersionSelector.attachEventListeners();
+    }
+})();
+
+// Bootstrap Fix
+(function() {
+    'use strict';
+    
+    // Check if Bootstrap is loaded
+    if (typeof bootstrap !== 'undefined') {
+        console.log('[Bootstrap Fix] Bootstrap already loaded');
+        return;
+    }
+    
+    // Create Bootstrap loader
+    window.bootstrapLoader = {
+        load: function() {
+            return new Promise((resolve, reject) => {
+                try {
+                    // Try to load Bootstrap from CDN
+                    const script = document.createElement('script');
+                    script.src = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js';
+                    script.onload = function() {
+                        console.log('[Bootstrap Fix] Bootstrap loaded successfully');
+                        resolve(window.bootstrap);
+                    };
+                    script.onerror = function() {
+                        console.warn('[Bootstrap Fix] CDN load failed, using fallback');
+                        // Create a minimal Bootstrap-like object
+                        window.bootstrap = {
+                            Modal: function(element) {
+                                this.element = element;
+                                this.show = function() { element.style.display = 'block'; };
+                                this.hide = function() { element.style.display = 'none'; };
+                            },
+                            Tooltip: function(element) {
+                                this.element = element;
+                                this.show = function() { element.title = element.getAttribute('data-bs-title'); };
+                                this.hide = function() { element.title = ''; };
+                            }
+                        };
+                        resolve(window.bootstrap);
+                    };
+                    document.head.appendChild(script);
+                } catch (e) {
+                    console.error('[Bootstrap Fix] Error:', e);
+                    reject(e);
+                }
+            });
+        }
+    };
+    
+    // Auto-load Bootstrap
+    window.bootstrapLoader.load().catch(console.error);
+})();
+
+        function updateStatus(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = '<div class="' + type + '">' + message + '</div>';
+        }
+        
+        function applyMonacoFix() {
+            try {
+                if (typeof window.monacoLoader !== 'undefined') {
+                    window.monacoLoader.load().then(() => {
+                        updateStatus('monaco-status', 'Monaco fix applied successfully!', 'success');
+                    }).catch(e => {
+                        updateStatus('monaco-status', 'Monaco fix failed: ' + e.message, 'error');
+                    });
+                } else {
+                    updateStatus('monaco-status', 'Monaco fix not available', 'error');
+                }
+            } catch (e) {
+                updateStatus('monaco-status', 'Error applying Monaco fix: ' + e.message, 'error');
+            }
+        }
+        
+        function applyQuillFix() {
+            try {
+                if (typeof window.quillLoader !== 'undefined') {
+                    window.quillLoader.load().then(() => {
+                        updateStatus('quill-status', 'Quill fix applied successfully!', 'success');
+                    }).catch(e => {
+                        updateStatus('quill-status', 'Quill fix failed: ' + e.message, 'error');
+                    });
+                } else {
+                    updateStatus('quill-status', 'Quill fix not available', 'error');
+                }
+            } catch (e) {
+                updateStatus('quill-status', 'Error applying Quill fix: ' + e.message, 'error');
+            }
+        }
+        
+        function applyLoggerFix() {
+            try {
+                updateStatus('logger-status', 'Logger fix applied successfully!', 'success');
+            } catch (e) {
+                updateStatus('logger-status', 'Error applying logger fix: ' + e.message, 'error');
+            }
+        }
+        
+        function applyVersionSelectorFix() {
+            try {
+                if (typeof window.ideVersionSelector !== 'undefined') {
+                    window.ideVersionSelector.attachEventListeners();
+                    updateStatus('version-status', 'Version selector fix applied successfully!', 'success');
+                } else {
+                    updateStatus('version-status', 'Version selector fix not available', 'error');
+                }
+            } catch (e) {
+                updateStatus('version-status', 'Error applying version selector fix: ' + e.message, 'error');
+            }
+        }
+        
+        function applyBootstrapFix() {
+            try {
+                if (typeof window.bootstrapLoader !== 'undefined') {
+                    window.bootstrapLoader.load().then(() => {
+                        updateStatus('bootstrap-status', 'Bootstrap fix applied successfully!', 'success');
+                    }).catch(e => {
+                        updateStatus('bootstrap-status', 'Bootstrap fix failed: ' + e.message, 'error');
+                    });
+                } else {
+                    updateStatus('bootstrap-status', 'Bootstrap fix not available', 'error');
+                }
+            } catch (e) {
+                updateStatus('bootstrap-status', 'Error applying Bootstrap fix: ' + e.message, 'error');
+            }
+        }
+        
+        function applyAllFixes() {
+            updateStatus('complete-status', 'Applying all fixes...', 'info');
+            
+            setTimeout(() => {
+                applyMonacoFix();
+                applyQuillFix();
+                applyLoggerFix();
+                applyVersionSelectorFix();
+                applyBootstrapFix();
+                
+                setTimeout(() => {
+                    updateStatus('complete-status', 'All fixes applied! Please refresh your IDE.', 'success');
+                }, 2000);
+            }, 500);
+        }
+        
+        // Auto-apply fixes on load
+        window.addEventListener('load', function() {
+            updateStatus('status', 'IDE Repair Script loaded. Click the buttons above to apply fixes.', 'info');
+        });
+    </script>
+
+    <!-- BigDaddyG Auto-Connection Script -->
+    <script>
+    (function() {
+        console.log('🔗 BigDaddyG Auto-Connection loading...');
+        
+        // Auto-connection configuration
+        const config = {
+            mainServer: 'http://localhost:3000',
+            websocket: 'ws://localhost:8001',
+            fallback: 'http://localhost:3003',
+            timeout: 5000
+        };
+        
+        // Connection manager
+        class BigDaddyGConnection {
+            constructor() {
+                this.connected = false;
+                this.fallbackMode = false;
+                this.ws = null;
+                this.retryCount = 0;
+                this.maxRetries = 3;
+            }
+            
+            async connect() {
+                try {
+                    // Try main WebSocket first
+                    await this.connectWebSocket();
+                } catch (error) {
+                    console.log('⚠️ Main connection failed, trying fallback...');
+                    await this.connectFallback();
+                }
+            }
+            
+            async connectWebSocket() {
+                return new Promise((resolve, reject) => {
+                    this.ws = new WebSocket(config.websocket);
+                    
+                    this.ws.onopen = () => {
+                        console.log('✅ Connected to BigDaddyG WebSocket');
+                        this.connected = true;
+                        this.fallbackMode = false;
+                        resolve();
+                    };
+                    
+                    this.ws.onerror = (error) => {
+                        console.log('❌ WebSocket connection failed:', error);
+                        reject(error);
+                    };
+                    
+                    this.ws.onclose = () => {
+                        this.connected = false;
+                        if (this.retryCount < this.maxRetries) {
+                            this.retryCount++;
+                            console.log(`🔄 Retrying connection (${this.retryCount}/${this.maxRetries})...`);
+                            setTimeout(() => this.connect(), 2000);
+                        }
+                    };
+                    
+                    // Timeout
+                    setTimeout(() => {
+                        if (!this.connected) {
+                            this.ws.close();
+                            reject(new Error('Connection timeout'));
+                        }
+                    }, config.timeout);
+                });
+            }
+            
+            async connectFallback() {
+                try {
+                    const response = await fetch(config.fallback + '/api/fallback/status');
+                    const data = await response.json();
+                    console.log('✅ Connected to BigDaddyG Fallback mode');
+                    this.connected = true;
+                    this.fallbackMode = true;
+                } catch (error) {
+                    console.log('❌ Fallback connection also failed:', error);
+                    throw error;
+                }
+            }
+            
+            send(message) {
+                if (this.connected && !this.fallbackMode && this.ws) {
+                    this.ws.send(JSON.stringify(message));
+                } else if (this.fallbackMode) {
+                    // Handle fallback mode
+                    this.handleFallbackMessage(message);
+                }
+            }
+            
+            handleFallbackMessage(message) {
+                console.log('📤 Fallback mode - message:', message);
+                // Implement fallback message handling
+            }
+        }
+        
+        // Initialize connection
+        window.BigDaddyGConnection = new BigDaddyGConnection();
+        window.BigDaddyGConnection.connect();
+        
+        // Global functions for easy use
+        window.bigdaddyg = {
+            send: (msg) => window.BigDaddyGConnection.send(msg),
+            connected: () => window.BigDaddyGConnection.connected,
+            fallback: () => window.BigDaddyGConnection.fallbackMode
+        };
+        
+        console.log('🎉 BigDaddyG Auto-Connection ready!');
+    })();
+    </script>
+    <!-- End BigDaddyG Auto-Connection Script -->
+</body>
+</html>

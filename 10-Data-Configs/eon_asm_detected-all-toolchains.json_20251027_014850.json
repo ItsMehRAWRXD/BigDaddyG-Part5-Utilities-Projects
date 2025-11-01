@@ -1,0 +1,18 @@
+﻿{
+    "LastWrite":  null,
+    "FilePath":  "D:\\portable-toolchains\\detected-all-toolchains.json",
+    "MatchedTerms":  [
+                         "asm"
+                     ],
+    "SearchTerms":  [
+                        "eon asm",
+                        "eon assembly",
+                        "eon compiler",
+                        "assembly compiler",
+                        "eon",
+                        "asm"
+                    ],
+    "FileName":  "detected-all-toolchains.json",
+    "FoundAt":  "2025-10-27T01:48:50.873Z",
+    "FileSize":  4580
+}

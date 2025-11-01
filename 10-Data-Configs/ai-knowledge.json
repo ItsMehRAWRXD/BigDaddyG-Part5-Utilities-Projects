@@ -1,0 +1,132 @@
+{
+  "greetings": [
+    "Hey there!",
+    "Hello!",
+    "Hi! How can I help?",
+    "Greetings!"
+  ],
+  "thanks": [
+    "You're welcome!",
+    "Happy to help!",
+    "Anytime!",
+    "Glad I could help!"
+  ],
+  "code_help": {
+    "javascript": "JavaScript tips: Use const/let, async/await for promises, arrow functions for cleaner code.",
+    "python": "Python tips: Use list comprehensions, f-strings, virtual environments, type hints.",
+    "java": "Java tips: Use proper OOP, try-with-resources, streams API, Optional for null safety.",
+    "cpp": "C++ tips: Use smart pointers, RAII, const correctness, STL containers.",
+    "general": "I can help with code! Share your code or error and I'll assist."
+  },
+  "errors": {
+    "syntax": "Syntax errors usually mean typos, missing brackets, or incorrect indentation. Check line numbers!",
+    "runtime": "Runtime errors happen during execution. Check variable values, null checks, array bounds.",
+    "logic": "Logic errors are tricky - your code runs but gives wrong results. Use console.log to debug!"
+  },
+  "conversations": [
+    {
+      "message": "hi\n",
+      "timestamp": 1759478365271
+    },
+    {
+      "message": "hi\n",
+      "timestamp": 1759478372839
+    },
+    {
+      "message": "hi\n",
+      "timestamp": 1759478376314
+    },
+    {
+      "message": "hi\n",
+      "timestamp": 1759478385812
+    },
+    {
+      "message": "hi\n",
+      "timestamp": 1759478401783
+    },
+    {
+      "message": "hi\n",
+      "timestamp": 1759478406509
+    },
+    {
+      "message": "hi\n",
+      "timestamp": 1759478419404
+    },
+    {
+      "message": "How to use \n",
+      "timestamp": 1759478432484
+    },
+    {
+      "message": "What the Full API Does:\n\nReal Functionality:\n\n✅ Generates unique API keys (stored in SQLite database)\n\n✅ Authenticates requests with API keys\n\n✅ Rate limiting (1000 requests/hour per key)\n\n✅ Stores conversation history in database\n\n✅ Session management for continuous conversations\n\n✅ REST API endpoints accessible from anywhere (mobile, web, etc.)\n\nWhat's Simulated:\n\n⚠️ All 5 AI responses - Currently using the LocalAI pattern-matching system for ALL providers\n\nAmazon Q → Local pattern matching\n\nKimi → Local pattern matching (just adds \"Kimi AI:\" prefix)\n\nChatGPT → Local pattern matching (adds \"ChatGPT:\" prefix)\n\nClaude → Local pattern matching (adds \"Claude:\" prefix)\n\nGemini → Local pattern matching (adds \"Gemini:\" prefix)\n\nWhy Simulated:\nThe real AI services (Kimi, ChatGPT, Claude, Gemini) require paid API keys. Without those keys, they all use the same local AI logic underneath - just with different labels.\n\nTo Make Them Real:\nYou'd need to add actual API calls to each service (like the original ai-copilot-server.js tried to do) with valid API keys in the .env file.\n\nBottom Line:\nIt's a real API infrastructure with simulated AI responses. The API works perfectly for mobile/web access, but the AI brains are all the same local pattern matcher pretending to be different providers.",
+      "timestamp": 1759478510456
+    },
+    {
+      "message": "What the Full API Does:\n\nReal Functionality:\n\n✅ Generates unique API keys (stored in SQLite database)\n\n✅ Authenticates requests with API keys\n\n✅ Rate limiting (1000 requests/hour per key)\n\n✅ Stores conversation history in database\n\n✅ Session management for continuous conversations\n\n✅ REST API endpoints accessible from anywhere (mobile, web, etc.)\n\nWhat's Simulated:\n\n⚠️ All 5 AI responses - Currently using the LocalAI pattern-matching system for ALL providers\n\nAmazon Q → Local pattern matching\n\nKimi → Local pattern matching (just adds \"Kimi AI:\" prefix)\n\nChatGPT → Local pattern matching (adds \"ChatGPT:\" prefix)\n\nClaude → Local pattern matching (adds \"Claude:\" prefix)\n\nGemini → Local pattern matching (adds \"Gemini:\" prefix)\n\nWhy Simulated:\nThe real AI services (Kimi, ChatGPT, Claude, Gemini) require paid API keys. Without those keys, they all use the same local AI logic underneath - just with different labels.\n\nTo Make Them Real:\nYou'd need to add actual API calls to each service (like the original ai-copilot-server.js tried to do) with valid API keys in the .env file.\n\nBottom Line:\nIt's a real API infrastructure with simulated AI responses. The API works perfectly for mobile/web access, but the AI brains are all the same local pattern matcher pretending to be different providers.",
+      "timestamp": 1759478521366
+    },
+    {
+      "message": "What the Full API Does:\n\nReal Functionality:\n\n✅ Generates unique API keys (stored in SQLite database)\n\n✅ Authenticates requests with API keys\n\n✅ Rate limiting (1000 requests/hour per key)\n\n✅ Stores conversation history in database\n\n✅ Session management for continuous conversations\n\n✅ REST API endpoints accessible from anywhere (mobile, web, etc.)\n\nWhat's Simulated:\n\n⚠️ All 5 AI responses - Currently using the LocalAI pattern-matching system for ALL providers\n\nAmazon Q → Local pattern matching\n\nKimi → Local pattern matching (just adds \"Kimi AI:\" prefix)\n\nChatGPT → Local pattern matching (adds \"ChatGPT:\" prefix)\n\nClaude → Local pattern matching (adds \"Claude:\" prefix)\n\nGemini → Local pattern matching (adds \"Gemini:\" prefix)\n\nWhy Simulated:\nThe real AI services (Kimi, ChatGPT, Claude, Gemini) require paid API keys. Without those keys, they all use the same local AI logic underneath - just with different labels.\n\nTo Make Them Real:\nYou'd need to add actual API calls to each service (like the original ai-copilot-server.js tried to do) with valid API keys in the .env file.\n\nBottom Line:\nIt's a real API infrastructure with simulated AI responses. The API works perfectly for mobile/web access, but the AI brains are all the same local pattern matcher pretending to be different providers.",
+      "timestamp": 1759478522392
+    },
+    {
+      "message": "What the Full API Does:\n\nReal Functionality:\n\n✅ Generates unique API keys (stored in SQLite database)\n\n✅ Authenticates requests with API keys\n\n✅ Rate limiting (1000 requests/hour per key)\n\n✅ Stores conversation history in database\n\n✅ Session management for continuous conversations\n\n✅ REST API endpoints accessible from anywhere (mobile, web, etc.)\n\nWhat's Simulated:\n\n⚠️ All 5 AI responses - Currently using the LocalAI pattern-matching system for ALL providers\n\nAmazon Q → Local pattern matching\n\nKimi → Local pattern matching (just adds \"Kimi AI:\" prefix)\n\nChatGPT → Local pattern matching (adds \"ChatGPT:\" prefix)\n\nClaude → Local pattern matching (adds \"Claude:\" prefix)\n\nGemini → Local pattern matching (adds \"Gemini:\" prefix)\n\nWhy Simulated:\nThe real AI services (Kimi, ChatGPT, Claude, Gemini) require paid API keys. Without those keys, they all use the same local AI logic underneath - just with different labels.\n\nTo Make Them Real:\nYou'd need to add actual API calls to each service (like the original ai-copilot-server.js tried to do) with valid API keys in the .env file.\n\nBottom Line:\nIt's a real API infrastructure with simulated AI responses. The API works perfectly for mobile/web access, but the AI brains are all the same local pattern matcher pretending to be different providers.",
+      "timestamp": 1759478524031
+    },
+    {
+      "message": "Hello",
+      "timestamp": 1759794874090
+    },
+    {
+      "message": "How do I create a shader in OpenGL?",
+      "timestamp": 1759823085167
+    },
+    {
+      "message": "Create a simple vertex shader for OpenGL",
+      "timestamp": 1759823091937
+    },
+    {
+      "message": "I have a vertex shader and fragment shader. How do I compile them with OpenGL?",
+      "timestamp": 1759823105175
+    },
+    {
+      "message": "How do I compile a vertex shader in OpenGL?",
+      "timestamp": 1759823159142
+    },
+    {
+      "message": "What's the difference between vertex and fragment shaders?",
+      "timestamp": 1759823159147
+    },
+    {
+      "message": "How do I create a holographic pulse effect in GLSL?",
+      "timestamp": 1759823159152
+    },
+    {
+      "message": "What are the GL 3.3 shader requirements?",
+      "timestamp": 1759823159154
+    },
+    {
+      "message": "How do I optimize shaders for 60 FPS?",
+      "timestamp": 1759823159156
+    },
+    {
+      "message": "Create a simple vertex shader for a triangle",
+      "timestamp": 1759823159158
+    },
+    {
+      "message": "Create a holographic pulse effect for tab edges in GLSL",
+      "timestamp": 1759823319873
+    },
+    {
+      "message": "Add holographic pulse to tab edges, GL 3.3, 60 fps, < 64 instructions",
+      "timestamp": 1759823329261
+    },
+    {
+      "message": "How do I create a holographic pulse effect in GLSL?",
+      "timestamp": 1759823435162
+    },
+    {
+      "message": "Test mirror URL",
+      "timestamp": 1759823569405
+    }
+  ]
+}

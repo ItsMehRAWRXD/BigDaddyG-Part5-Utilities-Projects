@@ -1,0 +1,30 @@
+{
+  "name": "mycopilot-plus-plus-ide",
+  "version": "1.0.0",
+  "description": "Complete Portable AI-Powered IDE with Process Management",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "stop": "taskkill /F /IM node.exe",
+    "restart": "npm run stop && npm start"
+  },
+  "keywords": [
+    "ide",
+    "ai",
+    "editor",
+    "development",
+    "portable"
+  ],
+  "author": "MyCoPilot++",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "node-fetch": "^3.3.2",
+    "ws": "^8.18.3"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

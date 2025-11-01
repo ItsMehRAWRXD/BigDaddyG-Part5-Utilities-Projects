@@ -1,0 +1,10 @@
+{
+  "Timestamp": "2025-10-15T12:09:48.0181566-04:00",
+  "Query": "C++ vector documentation",
+  "TextContent": "Search | Microsoft Learn var msDocs = { \"environment\": { \"accessLevel\": \"online\", \"azurePortalHostname\": \"portal.azure.com\", \"reviewFeatures\": false, \"supportLevel\": \"production\", \"systemContent\": true, \"siteName\": \"learn\", \"legacyHosting\": false }, \"data\": { \"contentLocale\": \"en-us\", \"contentDir\": \"ltr\", \"userLocale\": \"en-us\", \"userDir\": \"ltr\", \"pageTemplate\": \"SearchPage\", \"brand\": \"\", \"context\": {}, \"standardFeedback\": false, \"showFeedbackReport\": false, \"feedbackHelpLinkType\": \"\", \"feedbackHelpLinkUrl\": \"\", \"feedbackSystem\": \"None\", \"feedbackGitHubRepo\": \"\", \"feedbackProductUrl\": \"\", \"extendBreadcrumb\": false, \"isEditDisplayable\": false, \"isPrivateUnauthorized\": false, \"hideViewSource\": false, \"isPermissioned\": false, \"hasRecommendations\": false, \"contributors\": [ { \"name\": \"Duncanma\", \"url\": \"https://github.com/Duncanma\" }, { \"name\": \"kcpitt\", \"url\": \"https://github.com/kcpitt\" }, { \"name\": \"shawnwang-ms\", \"url\": \"https://github.com/shawnwang-ms\" }, { \"name\": \"anmeng10101\", \"url\":",
+  "Source": "https://docs.microsoft.com/en-us/search/?terms=C%2B%2B%20vector%20documentation",
+  "Title": "Search | Microsoft Learn",
+  "Links": [],
+  "CodeBlocks": [],
+  "Description": "Content extracted from web page"
+}

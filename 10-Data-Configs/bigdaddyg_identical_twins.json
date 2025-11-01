@@ -1,0 +1,62 @@
+{
+  "base_model": "BigDaddyG",
+  "num_twins": 5,
+  "identical_twins": [
+    {
+      "name": "BigDaddyG_1",
+      "base_model": "BigDaddyG",
+      "twin_index": 0,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "epochs": 50,
+      "random_seed": 42,
+      "optimizer": "adam",
+      "loss_function": "categorical_crossentropy"
+    },
+    {
+      "name": "BigDaddyG_2",
+      "base_model": "BigDaddyG",
+      "twin_index": 1,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "epochs": 50,
+      "random_seed": 42,
+      "optimizer": "adam",
+      "loss_function": "categorical_crossentropy"
+    },
+    {
+      "name": "BigDaddyG_3",
+      "base_model": "BigDaddyG",
+      "twin_index": 2,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "epochs": 50,
+      "random_seed": 42,
+      "optimizer": "adam",
+      "loss_function": "categorical_crossentropy"
+    },
+    {
+      "name": "BigDaddyG_4",
+      "base_model": "BigDaddyG",
+      "twin_index": 3,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "epochs": 50,
+      "random_seed": 42,
+      "optimizer": "adam",
+      "loss_function": "categorical_crossentropy"
+    },
+    {
+      "name": "BigDaddyG_5",
+      "base_model": "BigDaddyG",
+      "twin_index": 4,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "epochs": 50,
+      "random_seed": 42,
+      "optimizer": "adam",
+      "loss_function": "categorical_crossentropy"
+    }
+  ],
+  "note": "All twins have identical training parameters - only names differ"
+}

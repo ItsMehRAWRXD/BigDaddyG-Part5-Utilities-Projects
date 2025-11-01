@@ -1,0 +1,29 @@
+{
+  "History": "[12:00:56] [INFO] Starting Agent Mode operation: browse on test_project",
+  "Mode": "Agent",
+  "WorkingDir": "D:\\",
+  "Duration": {
+    "Ticks": 727979,
+    "Days": 0,
+    "Hours": 0,
+    "Milliseconds": 72,
+    "Microseconds": 797,
+    "Nanoseconds": 900,
+    "Minutes": 0,
+    "Seconds": 0,
+    "TotalDays": 8.425682870370371E-07,
+    "TotalHours": 2.0221638888888887E-05,
+    "TotalMilliseconds": 72.7979,
+    "TotalMicroseconds": 72797.9,
+    "TotalNanoseconds": 72797900.0,
+    "TotalMinutes": 0.0012132983333333334,
+    "TotalSeconds": 0.0727979
+  },
+  "Session": "IDE_20251015_120056",
+  "Metrics": {
+    "Compilations": 0,
+    "OperationsPerformed": 1,
+    "FilesAnalyzed": 2,
+    "Errors": 0
+  }
+}

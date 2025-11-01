@@ -1,0 +1,66 @@
+[
+  {
+    "timestamp": "2025-10-19T14:31:50.868153",
+    "requesting_model": "TTS",
+    "helping_model": "Orca_5",
+    "task": "Generate a Python script for data analysis",
+    "capability": "code_generation",
+    "success": true
+  },
+  {
+    "timestamp": "2025-10-19T14:31:50.868963",
+    "requesting_model": "InternLM-20B",
+    "helping_model": "Claude-4_5",
+    "task": "Create a beautiful landscape image",
+    "capability": "image_generation",
+    "success": true
+  },
+  {
+    "timestamp": "2025-10-19T14:31:50.869254",
+    "requesting_model": "GPT-6",
+    "helping_model": "Gemini-2_2",
+    "task": "Translate this text to Spanish",
+    "capability": "translation",
+    "success": true
+  },
+  {
+    "timestamp": "2025-10-19T14:31:50.869544",
+    "requesting_model": "Jukebox",
+    "helping_model": "Orca_1",
+    "task": "Solve this complex math problem",
+    "capability": "mathematics",
+    "success": true
+  },
+  {
+    "timestamp": "2025-10-19T14:31:50.869819",
+    "requesting_model": "T5-11B",
+    "helping_model": "Qwen-2_4",
+    "task": "Write a creative story",
+    "capability": "creative_writing",
+    "success": true
+  },
+  {
+    "timestamp": "2025-10-19T14:31:50.870084",
+    "requesting_model": "Character-AI",
+    "helping_model": "Reformer_3",
+    "task": "Analyze this dataset",
+    "capability": "data_analysis",
+    "success": true
+  },
+  {
+    "timestamp": "2025-10-19T14:31:50.870381",
+    "requesting_model": "LLaVA-1.5",
+    "helping_model": "BERT_1",
+    "task": "Plan a project timeline",
+    "capability": "planning",
+    "success": true
+  },
+  {
+    "timestamp": "2025-10-19T14:31:50.870718",
+    "requesting_model": "AGI-Model",
+    "helping_model": "Stable-Diffusion_3",
+    "task": "Recognize patterns in this data",
+    "capability": "pattern_recognition",
+    "success": true
+  }
+]

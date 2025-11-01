@@ -1,0 +1,5 @@
+{
+  "model": "qwen2.5:latest",
+  "prompt": "Hello, test response",
+  "stream": false
+}

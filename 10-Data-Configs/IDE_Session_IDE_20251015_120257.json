@@ -1,0 +1,29 @@
+{
+  "History": "[12:02:57] [INFO] Starting Ask Mode analysis of: test_agentic.c",
+  "Mode": "Ask",
+  "WorkingDir": "D:\\",
+  "Duration": {
+    "Ticks": 61399,
+    "Days": 0,
+    "Hours": 0,
+    "Milliseconds": 6,
+    "Microseconds": 139,
+    "Nanoseconds": 900,
+    "Minutes": 0,
+    "Seconds": 0,
+    "TotalDays": 7.106365740740741E-08,
+    "TotalHours": 1.7055277777777777E-06,
+    "TotalMilliseconds": 6.1399,
+    "TotalMicroseconds": 6139.9,
+    "TotalNanoseconds": 6139900.0,
+    "TotalMinutes": 0.00010233166666666666,
+    "TotalSeconds": 0.0061399
+  },
+  "Session": "IDE_20251015_120257",
+  "Metrics": {
+    "Compilations": 1,
+    "OperationsPerformed": 0,
+    "FilesAnalyzed": 1,
+    "Errors": 0
+  }
+}

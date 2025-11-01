@@ -1,0 +1,27 @@
+{
+  "aiCreator": {
+    "name": "AI Creator",
+    "version": "1.0.0",
+    "description": "AI model creation and management platform",
+    "supportedModels": [
+      "llama3.1:8b",
+      "qwen2.5-coder:14b",
+      "custom"
+    ],
+    "defaultConfig": {
+      "temperature": 0.7,
+      "max_tokens": 2048,
+      "top_p": 0.9
+    },
+    "endpoints": {
+      "local": "http://localhost:11440",
+      "ollama": "http://localhost:11434"
+    },
+    "features": {
+      "modelCreation": true,
+      "fineTuning": true,
+      "deployment": true,
+      "monitoring": true
+    }
+  }
+}

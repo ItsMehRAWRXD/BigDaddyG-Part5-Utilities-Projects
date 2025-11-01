@@ -1,0 +1,48 @@
+{
+  "name": "bigdaddyg-engine",
+  "version": "2.0.0",
+  "description": "Browser-Native AI Inference System with WebAssembly + WebGPU",
+  "main": "src/BigDaddyGEngine/BigDaddyGEngine.tsx",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:wasm": "node -e \"console.log('Testing WebAssembly loader...'); require('./src/BigDaddyGEngine/loader.ts')\"",
+    "test:webgpu": "node -e \"console.log('Testing WebGPU runtime...'); require('./src/BigDaddyGEngine/runtime.ts')\"",
+    "test:engine-hooks": "node -e \"console.log('Testing engine hooks...'); require('./src/BigDaddyGEngine/useEngine.ts')\"",
+    "test:streaming": "node -e \"console.log('Testing streaming renderer...'); require('./src/BigDaddyGEngine/components/StreamingRenderer.tsx')\"",
+    "test:heatmap": "node -e \"console.log('Testing token heatmap...'); require('./src/BigDaddyGEngine/components/TokenHeatmap.tsx')\"",
+    "test:orchestration": "node -e \"console.log('Testing orchestration...'); require('./src/BigDaddyGEngine/orchestrate.ts')\"",
+    "test:analytics": "node -e \"console.log('Testing analytics...'); require('./src/BigDaddyGEngine/hooks.ts')\""
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-hot-toast": "^2.4.1",
+    "reactflow": "^11.10.1",
+    "styled-jsx": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@types/node": "^20.10.5",
+    "@vitejs/plugin-react": "^4.2.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8",
+    "vitest": "^1.0.4"
+  },
+  "keywords": [
+    "ai",
+    "inference",
+    "webassembly",
+    "webgpu",
+    "react",
+    "typescript",
+    "bigdaddyg",
+    "orchestration",
+    "agents"
+  ],
+  "author": "BigDaddyG Team",
+  "license": "MIT"
+}

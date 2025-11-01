@@ -1,0 +1,21 @@
+{
+  "name": "bigdaddyg-godtier",
+  "version": "1.0.0",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron main.cjs",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0",
+    "electron-updater": "^6.1.0",
+    "electron-log": "^5.0.0"
+  },
+  "build": {
+    "appId": "com.bigdaddyg.browser",
+    "productName": "BigDaddyG",
+    "directories": {"output": "dist"},
+    "publish": [{"provider": "github", "owner": "YOUR_GITHUB_USER", "repo": "bigdaddyg"}]
+  }
+}

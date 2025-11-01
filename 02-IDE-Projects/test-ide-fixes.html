@@ -1,0 +1,329 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDE Fixes Test Suite</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        .pass { color: green; }
+        .fail { color: red; }
+        .test-result { margin: 5px 0; }
+        #test-output { background: #f5f5f5; padding: 10px; margin: 10px 0; }
+    </style>
+
+<!-- Auto-Configuration Script -->
+<script>
+// Auto-detect and configure local servers
+(function() {
+    const servers = {
+        'ollama': 'http://localhost:11434',
+        'bigdaddyg': 'http://localhost:3000',
+        'rawrz': 'http://localhost:3001',
+        'genesisos': 'http://localhost:3002'
+    };
+    
+    // Auto-configure API endpoints
+    window.API_CONFIG = {
+        ollama: servers.ollama,
+        bigdaddyg: servers.bigdaddyg,
+        rawrz: servers.rawrz,
+        genesisos: servers.genesisos
+    };
+    
+    // Auto-start services if needed
+    console.log('Auto-configuration loaded for: ' + window.location.pathname);
+})();
+</script>
+
+</head>
+<body>
+    <h1>IDE Fixes Test Suite</h1>
+    <div id="test-output"></div>
+    
+    <div class="test-section">
+        <h2>Test Results</h2>
+        <div id="results"></div>
+    </div>
+
+    <!-- Load the fixed modules -->
+    <script src="MyCopilot-IDE/logger.js"></script>
+    <script src="MyCopilot-IDE/lazy-loader.js"></script>
+    <script src="MyCopilot-IDE/performance-monitor.js"></script>
+    <script src="MyCopilot-IDE/monaco-cache-loader.js"></script>
+
+    <script>
+        const results = document.getElementById('results');
+        const output = document.getElementById('test-output');
+        
+        function log(message) {
+            output.innerHTML += message + '<br>';
+            console.log(message);
+        }
+        
+        function addResult(test, passed, message = '') {
+            const div = document.createElement('div');
+            div.className = 'test-result';
+            div.innerHTML = `<span class="${passed ? 'pass' : 'fail'}">${passed ? '✅' : '❌'} ${test}</span> ${message}`;
+            results.appendChild(div);
+        }
+
+        // Test 1: Logger outputPanel initialization
+        function testLogger() {
+            try {
+                const logger = new Logger();
+                const hasOutputPanel = logger.outputPanel && typeof logger.outputPanel.appendLine === 'function';
+                addResult('Logger outputPanel.appendLine method', hasOutputPanel);
+                
+                if (hasOutputPanel) {
+                    logger.outputPanel.appendLine('Test message');
+                    log('Logger test: outputPanel.appendLine() executed successfully');
+                }
+                return hasOutputPanel;
+            } catch (error) {
+                addResult('Logger outputPanel.appendLine method', false, error.message);
+                return false;
+            }
+        }
+
+        // Test 2: Lazy Loader module registry
+        function testLazyLoader() {
+            try {
+                const loader = new LazyLoader();
+                const hasLoadModule = typeof loader.loadModule === 'function';
+                addResult('LazyLoader loadModule method', hasLoadModule);
+                
+                if (hasLoadModule) {
+                    // Test keyboard-shortcuts module loading
+                    loader.loadModule('keyboard-shortcuts').catch(() => {
+                        log('LazyLoader test: keyboard-shortcuts module handled gracefully');
+                    });
+                    log('LazyLoader test: loadModule() method available');
+                }
+                return hasLoadModule;
+            } catch (error) {
+                addResult('LazyLoader loadModule method', false, error.message);
+                return false;
+            }
+        }
+
+        // Test 3: Performance Monitor property assignment
+        function testPerformanceMonitor() {
+            try {
+                const monitor = new PerformanceMonitor();
+                // Try to access properties that were causing read-only errors
+                const hasMetrics = monitor.metrics !== undefined;
+                addResult('PerformanceMonitor property access', hasMetrics);
+                
+                if (hasMetrics) {
+                    log('PerformanceMonitor test: Properties accessible without read-only errors');
+                }
+                return hasMetrics;
+            } catch (error) {
+                addResult('PerformanceMonitor property access', false, error.message);
+                return false;
+            }
+        }
+
+        // Test 4: Monaco Cache Loader error handling
+        function testMonacoCacheLoader() {
+            try {
+                const loader = new MonacoCacheLoader();
+                const hasErrorHandling = typeof loader.loadWithFallback === 'function';
+                addResult('MonacoCacheLoader error handling', hasErrorHandling);
+                
+                if (hasErrorHandling) {
+                    // Test fallback mechanism
+                    loader.loadWithFallback().catch(() => {
+                        log('MonacoCacheLoader test: Fallback mechanism working');
+                    });
+                    log('MonacoCacheLoader test: Error handling methods available');
+                }
+                return hasErrorHandling;
+            } catch (error) {
+                addResult('MonacoCacheLoader error handling', false, error.message);
+                return false;
+            }
+        }
+
+        // Test 5: Integration test - simulate IDE startup
+        function testIntegration() {
+            try {
+                log('=== Integration Test: Simulating IDE Startup ===');
+                
+                // Initialize core components
+                const logger = new Logger();
+                const loader = new LazyLoader();
+                const monitor = new PerformanceMonitor();
+                const monacoLoader = new MonacoCacheLoader();
+                
+                // Test logger functionality
+                logger.outputPanel.appendLine('IDE startup initiated');
+                
+                // Test module loading
+                loader.loadModule('keyboard-shortcuts').catch(() => {
+                    logger.outputPanel.appendLine('Keyboard shortcuts module handled gracefully');
+                });
+                
+                // Test Monaco loading with fallback
+                monacoLoader.loadWithFallback().catch(() => {
+                    logger.outputPanel.appendLine('Monaco fallback activated');
+                });
+                
+                log('Integration test completed successfully');
+                addResult('IDE Integration Test', true, 'All components initialized without errors');
+                return true;
+            } catch (error) {
+                addResult('IDE Integration Test', false, error.message);
+                log('Integration test failed: ' + error.message);
+                return false;
+            }
+        }
+
+        // Run all tests
+        function runTests() {
+            log('Starting IDE Fixes Test Suite...');
+            log('');
+            
+            const test1 = testLogger();
+            const test2 = testLazyLoader();
+            const test3 = testPerformanceMonitor();
+            const test4 = testMonacoCacheLoader();
+            const test5 = testIntegration();
+            
+            const allPassed = test1 && test2 && test3 && test4 && test5;
+            
+            log('');
+            log('=== Test Summary ===');
+            log(`Total tests: 5`);
+            log(`Passed: ${[test1, test2, test3, test4, test5].filter(Boolean).length}`);
+            log(`Failed: ${[test1, test2, test3, test4, test5].filter(t => !t).length}`);
+            log(`Overall result: ${allPassed ? 'PASS ✅' : 'FAIL ❌'}`);
+            
+            if (allPassed) {
+                addResult('Overall Test Suite', true, 'All fixes verified successfully');
+            } else {
+                addResult('Overall Test Suite', false, 'Some tests failed - check console for details');
+            }
+        }
+
+        // Run tests when page loads
+        window.addEventListener('load', () => {
+            setTimeout(runTests, 100);
+        });
+    </script>
+
+    <!-- BigDaddyG Auto-Connection Script -->
+    <script>
+    (function() {
+        console.log('🔗 BigDaddyG Auto-Connection loading...');
+        
+        // Auto-connection configuration
+        const config = {
+            mainServer: 'http://localhost:3000',
+            websocket: 'ws://localhost:8001',
+            fallback: 'http://localhost:3003',
+            timeout: 5000
+        };
+        
+        // Connection manager
+        class BigDaddyGConnection {
+            constructor() {
+                this.connected = false;
+                this.fallbackMode = false;
+                this.ws = null;
+                this.retryCount = 0;
+                this.maxRetries = 3;
+            }
+            
+            async connect() {
+                try {
+                    // Try main WebSocket first
+                    await this.connectWebSocket();
+                } catch (error) {
+                    console.log('⚠️ Main connection failed, trying fallback...');
+                    await this.connectFallback();
+                }
+            }
+            
+            async connectWebSocket() {
+                return new Promise((resolve, reject) => {
+                    this.ws = new WebSocket(config.websocket);
+                    
+                    this.ws.onopen = () => {
+                        console.log('✅ Connected to BigDaddyG WebSocket');
+                        this.connected = true;
+                        this.fallbackMode = false;
+                        resolve();
+                    };
+                    
+                    this.ws.onerror = (error) => {
+                        console.log('❌ WebSocket connection failed:', error);
+                        reject(error);
+                    };
+                    
+                    this.ws.onclose = () => {
+                        this.connected = false;
+                        if (this.retryCount < this.maxRetries) {
+                            this.retryCount++;
+                            console.log(`🔄 Retrying connection (${this.retryCount}/${this.maxRetries})...`);
+                            setTimeout(() => this.connect(), 2000);
+                        }
+                    };
+                    
+                    // Timeout
+                    setTimeout(() => {
+                        if (!this.connected) {
+                            this.ws.close();
+                            reject(new Error('Connection timeout'));
+                        }
+                    }, config.timeout);
+                });
+            }
+            
+            async connectFallback() {
+                try {
+                    const response = await fetch(config.fallback + '/api/fallback/status');
+                    const data = await response.json();
+                    console.log('✅ Connected to BigDaddyG Fallback mode');
+                    this.connected = true;
+                    this.fallbackMode = true;
+                } catch (error) {
+                    console.log('❌ Fallback connection also failed:', error);
+                    throw error;
+                }
+            }
+            
+            send(message) {
+                if (this.connected && !this.fallbackMode && this.ws) {
+                    this.ws.send(JSON.stringify(message));
+                } else if (this.fallbackMode) {
+                    // Handle fallback mode
+                    this.handleFallbackMessage(message);
+                }
+            }
+            
+            handleFallbackMessage(message) {
+                console.log('📤 Fallback mode - message:', message);
+                // Implement fallback message handling
+            }
+        }
+        
+        // Initialize connection
+        window.BigDaddyGConnection = new BigDaddyGConnection();
+        window.BigDaddyGConnection.connect();
+        
+        // Global functions for easy use
+        window.bigdaddyg = {
+            send: (msg) => window.BigDaddyGConnection.send(msg),
+            connected: () => window.BigDaddyGConnection.connected,
+            fallback: () => window.BigDaddyGConnection.fallbackMode
+        };
+        
+        console.log('🎉 BigDaddyG Auto-Connection ready!');
+    })();
+    </script>
+    <!-- End BigDaddyG Auto-Connection Script -->
+</body>
+</html>

@@ -1,0 +1,81 @@
+{
+  "name": "mycopilot-ide",
+  "version": "1.0.0",
+  "description": "MyCoPilot++ IDE - Desktop Application with All Bootstrap Errors Resolved",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "dist": "electron-builder --publish=never",
+    "package": "pkg . --targets node18-win-x64",
+    "package-all": "pkg . --targets node18-win-x64,node18-linux-x64,node18-macos-x64"
+  },
+  "build": {
+    "appId": "com.mycopilot.ide",
+    "productName": "MyCoPilot++ IDE",
+    "directories": {
+      "output": "electron-build"
+    },
+    "files": [
+      "electron-main.js",
+      "current_ide.html",
+      "MyCopilot-Complete-IDE.html",
+      "monaco-editor-patch.html",
+      "ai-copilot.html",
+      "monaco-editor-integration.js",
+      "css/**/*",
+      "js/**/*",
+      "monaco-editor-local/**/*",
+      "exe_files/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": ".",
+        "to": "app",
+        "filter": ["**/*", "!node_modules/**/*", "!electron-build/**/*", "!*.ps1", "!*.bat"]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MyCoPilot++ IDE"
+    }
+  },
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4",
+    "pkg": "^5.8.1"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "pkg": {
+    "assets": [
+      "index.html",
+      "BigDaddyG-Chat-Interface.html",
+      "MyCopilot-Complete-IDE.html",
+      "current_ide.html",
+      "monaco-editor-patch.html",
+      "ai-copilot.html",
+      "public/**/*",
+      "views/**/*",
+      "assets/**/*",
+      "css/**/*",
+      "js/**/*",
+      "monaco-editor-local/**/*",
+      "exe_files/**/*"
+    ],
+    "scripts": [
+      "server.js",
+      "backend-server.js",
+      "mock-*.js"
+    ],
+    "outputPath": "dist"
+  }
+}

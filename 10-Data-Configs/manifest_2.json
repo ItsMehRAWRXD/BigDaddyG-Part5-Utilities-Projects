@@ -1,0 +1,16 @@
+{
+  "id": "chat",
+  "name": "AI Console",
+  "description": "AI chat and console interface",
+  "version": "1.0.0",
+  "icon": "🤖",
+  "category": "ai",
+  "permissions": {
+    "fs": ["/home/*"],
+    "proc": false,
+    "net": false,
+    "ai": true
+  },
+  "main": "main.js",
+  "type": "app"
+}

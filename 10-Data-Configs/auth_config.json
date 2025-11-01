@@ -1,0 +1,33 @@
+{
+  "auth0": {
+    "domain": "your-domain.auth0.com",
+    "clientId": "your-client-id",
+    "clientSecret": "your-client-secret",
+    "audience": "your-api-audience",
+    "scope": "openid profile email",
+    "redirectUri": "http://localhost:3000/callback",
+    "responseType": "code"
+  },
+  "firebase": {
+    "apiKey": "your-firebase-api-key",
+    "authDomain": "your-project.firebaseapp.com",
+    "projectId": "your-project-id",
+    "storageBucket": "your-project.appspot.com",
+    "messagingSenderId": "your-sender-id",
+    "appId": "your-app-id"
+  },
+  "jwt": {
+    "secret": "your-jwt-secret-key",
+    "algorithm": "HS256",
+    "expiration": 3600
+  },
+  "cors": {
+    "allowedOrigins": [
+      "http://localhost:3000",
+      "http://localhost:8000",
+      "https://your-domain.com"
+    ],
+    "allowedMethods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    "allowedHeaders": ["Content-Type", "Authorization"]
+  }
+}

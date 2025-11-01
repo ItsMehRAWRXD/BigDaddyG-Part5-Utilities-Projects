@@ -1,0 +1,745 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standalone Text Editor - No Credentials Required</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Auto-Configuration Script -->
+<script>
+// Auto-detect and configure local servers
+(function() {
+    const servers = {
+        'ollama': 'http://localhost:11434',
+        'bigdaddyg': 'http://localhost:3000',
+        'rawrz': 'http://localhost:3001',
+        'genesisos': 'http://localhost:3002'
+    };
+    
+    // Auto-configure API endpoints
+    window.API_CONFIG = {
+        ollama: servers.ollama,
+        bigdaddyg: servers.bigdaddyg,
+        rawrz: servers.rawrz,
+        genesisos: servers.genesisos
+    };
+    
+    // Auto-start services if needed
+    console.log('Auto-configuration loaded for: ' + window.location.pathname);
+})();
+</script>
+
+</head>
+<body>
+    <div class="ide-container">
+        <!-- Top Navigation Bar -->
+        <nav class="top-nav">
+            <div class="nav-brand">
+                <span class="brand-icon">📝</span>
+                <span class="brand-text">Standalone Editor</span>
+            </div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="editor">
+                    <span class="tab-icon">[E]</span>
+                    Editor
+                </button>
+                <button class="nav-tab" data-tab="files">
+                    <span class="tab-icon">[F]</span>
+                    Files
+                </button>
+            </div>
+            <div class="nav-actions">
+                <button class="action-btn" id="save-btn" title="Save (Ctrl+S)">
+                    <span class="btn-icon">[S]</span>
+                </button>
+                <button class="action-btn" id="new-btn" title="New File (Ctrl+N)">
+                    <span class="btn-icon">[N]</span>
+                </button>
+                <button class="action-btn" id="open-btn" title="Open File (Ctrl+O)">
+                    <span class="btn-icon">[O]</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-header">
+                        <h3 class="sidebar-title">
+                            <span class="section-icon">[F]</span>
+                            File Explorer
+                        </h3>
+                        <div class="sidebar-actions">
+                            <button class="action-btn" id="refresh-file-tree" title="Refresh File Tree">
+                                <span class="btn-icon">[↻]</span>
+                            </button>
+                            <button class="action-btn" id="open-folder" title="Open Folder">
+                                <span class="btn-icon">[📁]</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="file-tree" id="file-tree">
+                        <div class="file-item folder expanded">
+                            <span class="file-icon">[+]</span>
+                            <span class="file-name">Documents</span>
+                            <div class="file-children">
+                                <div class="file-item file">
+                                    <span class="file-icon">[-]</span>
+                                    <span class="file-name">untitled.txt</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">
+                        <span class="section-icon">[R]</span>
+                        Recent Files
+                    </h3>
+                    <div class="recent-files" id="recent-files">
+                        <div class="recent-file-item">
+                            <span class="recent-file-icon">[-]</span>
+                            <span class="recent-file-name">untitled.txt</span>
+                            <span class="recent-file-time">now</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Content Panels -->
+            <div class="content-panels">
+                <!-- Editor Panel -->
+                <div class="content-panel active" id="editor-panel">
+                    <div class="editor-toolbar">
+                        <div class="editor-tabs">
+                            <div class="editor-tab active">
+                                <span class="tab-name">untitled.txt</span>
+                                <button class="tab-close">×</button>
+                            </div>
+                        </div>
+                        <div class="editor-actions">
+                            <select class="language-selector">
+                                <option value="text">Plain Text</option>
+                                <option value="javascript">JavaScript</option>
+                                <option value="python">Python</option>
+                                <option value="html">HTML</option>
+                                <option value="css">CSS</option>
+                                <option value="json">JSON</option>
+                                <option value="markdown">Markdown</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="editor-container">
+                        <div class="line-numbers" id="line-numbers">1<br>2<br>3<br>4<br>5</div>
+                        <textarea class="code-editor" id="code-editor" spellcheck="false" placeholder="Start typing...">
+Welcome to the Standalone Text Editor!
+
+This is a fully functional text editor that works without any credentials or external services.
+
+Features:
+- File management (create, open, save, rename, delete)
+- Multiple file tabs
+- Syntax highlighting
+- Auto-save functionality
+- Recent files tracking
+- Drag and drop file operations
+- Context menus
+- Keyboard shortcuts
+
+Keyboard Shortcuts:
+- Ctrl+N: New file
+- Ctrl+O: Open file
+- Ctrl+S: Save file
+- Ctrl+W: Close tab
+- Ctrl+Tab: Switch tabs
+
+You can use this as a normal text editor for any type of file!
+                        </textarea>
+                    </div>
+                </div>
+
+                <!-- Files Panel -->
+                <div class="content-panel" id="files-panel">
+                    <div class="dashboard-header">
+                        <h2>File Manager</h2>
+                        <div class="dashboard-controls">
+                            <button class="control-btn" id="new-file-btn">New File</button>
+                            <button class="control-btn" id="new-folder-btn">New Folder</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3>Quick Actions</h3>
+                            <div class="quick-actions">
+                                <button class="action-btn" onclick="createNewFile()">Create New File</button>
+                                <button class="action-btn" onclick="openFile()">Open File</button>
+                                <button class="action-btn" onclick="saveFile()">Save Current File</button>
+                                <button class="action-btn" onclick="exportFile()">Export File</button>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <h3>File Statistics</h3>
+                            <div class="file-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Open Files:</span>
+                                    <span class="stat-value" id="open-files-count">1</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Total Lines:</span>
+                                    <span class="stat-value" id="total-lines">25</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Characters:</span>
+                                    <span class="stat-value" id="total-chars">1,234</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <h3>Recent Files</h3>
+                            <div class="recent-files-list" id="recent-files-list">
+                                <div class="recent-file-item">
+                                    <span class="recent-file-name">untitled.txt</span>
+                                    <span class="recent-file-time">now</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <h3>Editor Settings</h3>
+                            <div class="editor-settings">
+                                <div class="setting-item">
+                                    <label>Font Size:</label>
+                                    <input type="range" id="font-size" min="10" max="24" value="14">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Theme:</label>
+                                    <select id="theme-selector">
+                                        <option value="dark">Dark</option>
+                                        <option value="light">Light</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Auto-save:</label>
+                                    <input type="checkbox" id="auto-save" checked>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Status Bar -->
+        <div class="status-bar">
+            <div class="status-left">
+                <span class="status-item">
+                    <span class="status-label">File:</span>
+                    <span class="status-value">untitled.txt</span>
+                </span>
+                <span class="status-item">
+                    <span class="status-label">Language:</span>
+                    <span class="status-value">Plain Text</span>
+                </span>
+                <span class="status-item">
+                    <span class="status-label">Encoding:</span>
+                    <span class="status-value">UTF-8</span>
+                </span>
+            </div>
+            <div class="status-right">
+                <span class="status-item">
+                    <span class="status-label">Line:</span>
+                    <span class="status-value">1</span>
+                </span>
+                <span class="status-item">
+                    <span class="status-label">Column:</span>
+                    <span class="status-value">1</span>
+                </span>
+                <span class="status-item">
+                    <span class="status-label">Ready</span>
+                    <span class="status-value">✓</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Standalone Editor - No External Dependencies
+        (function() {
+            'use strict';
+
+            // State Management
+            const state = {
+                currentTab: 'editor',
+                currentFile: 'untitled.txt',
+                files: new Map(),
+                recentFiles: [],
+                dirtyFiles: new Set(),
+                autoSaveInterval: null,
+                theme: 'dark'
+            };
+
+            // DOM Elements
+            const elements = {
+                navTabs: document.querySelectorAll('.nav-tab'),
+                contentPanels: document.querySelectorAll('.content-panel'),
+                codeEditor: document.getElementById('code-editor'),
+                lineNumbers: document.getElementById('line-numbers'),
+                fileTree: document.getElementById('file-tree'),
+                saveBtn: document.getElementById('save-btn'),
+                newBtn: document.getElementById('new-btn'),
+                openBtn: document.getElementById('open-btn')
+            };
+
+            // Initialize
+            function init() {
+                setupEventListeners();
+                updateLineNumbers();
+                startAutoSave();
+                updateFileStats();
+                console.log('Standalone Editor initialized - No credentials required!');
+            }
+
+            // Event Listeners
+            function setupEventListeners() {
+                // Navigation tabs
+                elements.navTabs.forEach(tab => {
+                    tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+                });
+
+                // Code editor
+                if (elements.codeEditor) {
+                    elements.codeEditor.addEventListener('input', () => {
+                        updateLineNumbers();
+                        updateFileStats();
+                        markFileAsDirty();
+                    });
+                    elements.codeEditor.addEventListener('scroll', syncScroll);
+                    elements.codeEditor.addEventListener('keydown', handleEditorKeydown);
+                }
+
+                // Action buttons
+                if (elements.saveBtn) {
+                    elements.saveBtn.addEventListener('click', saveFile);
+                }
+                if (elements.newBtn) {
+                    elements.newBtn.addEventListener('click', createNewFile);
+                }
+                if (elements.openBtn) {
+                    elements.openBtn.addEventListener('click', openFile);
+                }
+
+                // Keyboard shortcuts
+                document.addEventListener('keydown', handleGlobalKeydown);
+
+                // File tree
+                if (elements.fileTree) {
+                    elements.fileTree.addEventListener('contextmenu', handleFileTreeContextMenu);
+                }
+            }
+
+            // Tab Switching
+            function switchTab(tabName) {
+                state.currentTab = tabName;
+                
+                elements.navTabs.forEach(tab => {
+                    tab.classList.toggle('active', tab.dataset.tab === tabName);
+                });
+                
+                elements.contentPanels.forEach(panel => {
+                    panel.classList.toggle('active', panel.id === `${tabName}-panel`);
+                });
+            }
+
+            // Line Numbers
+            function updateLineNumbers() {
+                if (!elements.codeEditor || !elements.lineNumbers) return;
+                
+                const lines = elements.codeEditor.value.split('\n').length;
+                const lineNumbersHtml = Array.from({ length: lines }, (_, i) => i + 1).join('<br>');
+                elements.lineNumbers.innerHTML = lineNumbersHtml;
+            }
+
+            function syncScroll() {
+                if (!elements.codeEditor || !elements.lineNumbers) return;
+                elements.lineNumbers.scrollTop = elements.codeEditor.scrollTop;
+            }
+
+            // Editor Keyboard Handling
+            function handleEditorKeydown(e) {
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    const start = e.target.selectionStart;
+                    const end = e.target.selectionEnd;
+                    const value = e.target.value;
+                    e.target.value = value.substring(0, start) + '    ' + value.substring(end);
+                    e.target.selectionStart = e.target.selectionEnd = start + 4;
+                    updateLineNumbers();
+                }
+            }
+
+            // Global Keyboard Shortcuts
+            function handleGlobalKeydown(e) {
+                if (e.ctrlKey || e.metaKey) {
+                    switch(e.key) {
+                        case 's':
+                            e.preventDefault();
+                            saveFile();
+                            break;
+                        case 'n':
+                            e.preventDefault();
+                            createNewFile();
+                            break;
+                        case 'o':
+                            e.preventDefault();
+                            openFile();
+                            break;
+                    }
+                }
+            }
+
+            // File Operations
+            function saveFile() {
+                if (!elements.codeEditor) return;
+                
+                const content = elements.codeEditor.value;
+                state.files.set(state.currentFile, content);
+                state.dirtyFiles.delete(state.currentFile);
+                updateDirtyIndicators();
+                
+                showNotification('File saved successfully!', 'success');
+                console.log('File saved:', state.currentFile);
+            }
+
+            function markFileAsDirty() {
+                if (state.currentFile) {
+                    state.dirtyFiles.add(state.currentFile);
+                    updateDirtyIndicators();
+                }
+            }
+
+            function updateDirtyIndicators() {
+                const tabs = document.querySelectorAll('.editor-tab');
+                tabs.forEach(tab => {
+                    const fileName = tab.querySelector('.tab-name').textContent;
+                    if (state.dirtyFiles.has(fileName)) {
+                        tab.classList.add('dirty');
+                        if (!tab.querySelector('.dirty-indicator')) {
+                            const indicator = document.createElement('span');
+                            indicator.className = 'dirty-indicator';
+                            indicator.textContent = '●';
+                            indicator.style.color = '#ffc107';
+                            tab.appendChild(indicator);
+                        }
+                    } else {
+                        tab.classList.remove('dirty');
+                        const indicator = tab.querySelector('.dirty-indicator');
+                        if (indicator) indicator.remove();
+                    }
+                });
+            }
+
+            function openFile() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.multiple = true;
+                input.onchange = (e) => {
+                    Array.from(e.target.files).forEach(file => {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            const content = e.target.result;
+                            state.files.set(file.name, content);
+                            openFileInEditor(file.name, content);
+                            addToRecentFiles(file.name);
+                        };
+                        reader.readAsText(file);
+                    });
+                };
+                input.click();
+            }
+
+            function createNewFile() {
+                const fileName = prompt('Enter file name:', 'untitled.txt');
+                if (fileName) {
+                    const content = '';
+                    state.files.set(fileName, content);
+                    openFileInEditor(fileName, content);
+                    updateFileTree();
+                }
+            }
+
+            function openFileInEditor(fileName, content) {
+                state.currentFile = fileName;
+                if (elements.codeEditor) {
+                    elements.codeEditor.value = content;
+                    updateLineNumbers();
+                    updateFileStats();
+                }
+                
+                // Update status bar
+                const fileStatus = document.querySelector('.status-item .status-value');
+                if (fileStatus) {
+                    fileStatus.textContent = fileName;
+                }
+                
+                addToRecentFiles(fileName);
+            }
+
+            function addToRecentFiles(fileName) {
+                state.recentFiles = state.recentFiles.filter(f => f !== fileName);
+                state.recentFiles.unshift(fileName);
+                state.recentFiles = state.recentFiles.slice(0, 10);
+                updateRecentFilesDisplay();
+            }
+
+            function updateRecentFilesDisplay() {
+                const recentFilesContainer = document.getElementById('recent-files');
+                if (recentFilesContainer) {
+                    recentFilesContainer.innerHTML = state.recentFiles.map(fileName => `
+                        <div class="recent-file-item" onclick="openFileInEditor('${fileName}', '${state.files.get(fileName) || ''}')">
+                            <span class="recent-file-icon">[-]</span>
+                            <span class="recent-file-name">${fileName}</span>
+                            <span class="recent-file-time">now</span>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            function updateFileTree() {
+                // Simple file tree update
+                const fileTree = document.getElementById('file-tree');
+                if (fileTree) {
+                    const files = Array.from(state.files.keys());
+                    const fileItems = files.map(fileName => `
+                        <div class="file-item file" onclick="openFileInEditor('${fileName}', '${state.files.get(fileName)}')">
+                            <span class="file-icon">[-]</span>
+                            <span class="file-name">${fileName}</span>
+                        </div>
+                    `).join('');
+                    
+                    fileTree.innerHTML = `
+                        <div class="file-item folder expanded">
+                            <span class="file-icon">[+]</span>
+                            <span class="file-name">Files</span>
+                            <div class="file-children">
+                                ${fileItems}
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            function updateFileStats() {
+                if (!elements.codeEditor) return;
+                
+                const content = elements.codeEditor.value;
+                const lines = content.split('\n').length;
+                const chars = content.length;
+                const openFiles = state.files.size;
+                
+                const linesElement = document.getElementById('total-lines');
+                const charsElement = document.getElementById('total-chars');
+                const filesElement = document.getElementById('open-files-count');
+                
+                if (linesElement) linesElement.textContent = lines;
+                if (charsElement) charsElement.textContent = chars.toLocaleString();
+                if (filesElement) filesElement.textContent = openFiles;
+            }
+
+            // Auto-save
+            function startAutoSave() {
+                state.autoSaveInterval = setInterval(() => {
+                    if (state.currentFile && state.dirtyFiles.has(state.currentFile)) {
+                        saveFile();
+                        showNotification('Auto-saved', 'info');
+                    }
+                }, 30000); // Auto-save every 30 seconds
+            }
+
+            // Context Menu
+            function handleFileTreeContextMenu(e) {
+                e.preventDefault();
+                showNotification('Right-click context menu - File operations available', 'info');
+            }
+
+            // Notifications
+            function showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type} fade-in`;
+                notification.textContent = message;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 80px;
+                    right: 20px;
+                    background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#007acc'};
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+                    z-index: 10000;
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+
+            // Export functionality
+            function exportFile() {
+                if (!elements.codeEditor) return;
+                
+                const content = elements.codeEditor.value;
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = state.currentFile;
+                a.click();
+                URL.revokeObjectURL(url);
+                
+                showNotification('File exported successfully!', 'success');
+            }
+
+            // Initialize on DOM ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+            // Export functions for global access
+            window.createNewFile = createNewFile;
+            window.openFile = openFile;
+            window.saveFile = saveFile;
+            window.exportFile = exportFile;
+            window.openFileInEditor = openFileInEditor;
+
+        })();
+    </script>
+
+    <!-- BigDaddyG Auto-Connection Script -->
+    <script>
+    (function() {
+        console.log('🔗 BigDaddyG Auto-Connection loading...');
+        
+        // Auto-connection configuration
+        const config = {
+            mainServer: 'http://localhost:3000',
+            websocket: 'ws://localhost:8001',
+            fallback: 'http://localhost:3003',
+            timeout: 5000
+        };
+        
+        // Connection manager
+        class BigDaddyGConnection {
+            constructor() {
+                this.connected = false;
+                this.fallbackMode = false;
+                this.ws = null;
+                this.retryCount = 0;
+                this.maxRetries = 3;
+            }
+            
+            async connect() {
+                try {
+                    // Try main WebSocket first
+                    await this.connectWebSocket();
+                } catch (error) {
+                    console.log('⚠️ Main connection failed, trying fallback...');
+                    await this.connectFallback();
+                }
+            }
+            
+            async connectWebSocket() {
+                return new Promise((resolve, reject) => {
+                    this.ws = new WebSocket(config.websocket);
+                    
+                    this.ws.onopen = () => {
+                        console.log('✅ Connected to BigDaddyG WebSocket');
+                        this.connected = true;
+                        this.fallbackMode = false;
+                        resolve();
+                    };
+                    
+                    this.ws.onerror = (error) => {
+                        console.log('❌ WebSocket connection failed:', error);
+                        reject(error);
+                    };
+                    
+                    this.ws.onclose = () => {
+                        this.connected = false;
+                        if (this.retryCount < this.maxRetries) {
+                            this.retryCount++;
+                            console.log(`🔄 Retrying connection (${this.retryCount}/${this.maxRetries})...`);
+                            setTimeout(() => this.connect(), 2000);
+                        }
+                    };
+                    
+                    // Timeout
+                    setTimeout(() => {
+                        if (!this.connected) {
+                            this.ws.close();
+                            reject(new Error('Connection timeout'));
+                        }
+                    }, config.timeout);
+                });
+            }
+            
+            async connectFallback() {
+                try {
+                    const response = await fetch(config.fallback + '/api/fallback/status');
+                    const data = await response.json();
+                    console.log('✅ Connected to BigDaddyG Fallback mode');
+                    this.connected = true;
+                    this.fallbackMode = true;
+                } catch (error) {
+                    console.log('❌ Fallback connection also failed:', error);
+                    throw error;
+                }
+            }
+            
+            send(message) {
+                if (this.connected && !this.fallbackMode && this.ws) {
+                    this.ws.send(JSON.stringify(message));
+                } else if (this.fallbackMode) {
+                    // Handle fallback mode
+                    this.handleFallbackMessage(message);
+                }
+            }
+            
+            handleFallbackMessage(message) {
+                console.log('📤 Fallback mode - message:', message);
+                // Implement fallback message handling
+            }
+        }
+        
+        // Initialize connection
+        window.BigDaddyGConnection = new BigDaddyGConnection();
+        window.BigDaddyGConnection.connect();
+        
+        // Global functions for easy use
+        window.bigdaddyg = {
+            send: (msg) => window.BigDaddyGConnection.send(msg),
+            connected: () => window.BigDaddyGConnection.connected,
+            fallback: () => window.BigDaddyGConnection.fallbackMode
+        };
+        
+        console.log('🎉 BigDaddyG Auto-Connection ready!');
+    })();
+    </script>
+    <!-- End BigDaddyG Auto-Connection Script -->
+</body>
+</html>
+

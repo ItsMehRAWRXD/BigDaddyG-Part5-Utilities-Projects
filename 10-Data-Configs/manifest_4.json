@@ -1,0 +1,16 @@
+{
+  "id": "filemanager",
+  "name": "File Manager",
+  "description": "File browser and management interface",
+  "version": "1.0.0",
+  "icon": "📁",
+  "category": "system",
+  "permissions": {
+    "fs": ["/*"],
+    "proc": false,
+    "net": false,
+    "ai": false
+  },
+  "main": "main.js",
+  "type": "app"
+}

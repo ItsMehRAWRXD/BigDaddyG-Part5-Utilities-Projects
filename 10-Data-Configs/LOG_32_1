@@ -1,0 +1,5 @@
+2025/10/20-22:39:44.822 5300 Creating DB C:\temp\edge-dev\Default\Session Storage since it was missing.
+2025/10/20-22:39:44.858 5300 Reusing MANIFEST C:\temp\edge-dev\Default\Session Storage/MANIFEST-000001
+2025/10/21-00:00:57.560 6154 Level-0 table #5: started
+2025/10/21-00:00:57.566 6154 Level-0 table #5: 26442 bytes OK
+2025/10/21-00:00:57.571 6154 Delete type=0 #3

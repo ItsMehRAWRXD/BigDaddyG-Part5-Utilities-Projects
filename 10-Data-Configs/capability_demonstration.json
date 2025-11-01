@@ -1,0 +1,142 @@
+{
+  "GPT-4": [
+    {
+      "id": "GPT-4_twin_1",
+      "model": "GPT-4",
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "epochs": 10,
+      "optimizer": "AdamW",
+      "seed": 42,
+      "performance": 0.472,
+      "bigdaddyg_optimized": false
+    },
+    {
+      "id": "GPT-4_twin_2",
+      "model": "GPT-4",
+      "learning_rate": 0.000255,
+      "batch_size": 40,
+      "epochs": 20,
+      "optimizer": "Adam",
+      "seed": 43,
+      "performance": 0.652,
+      "bigdaddyg_optimized": false
+    },
+    {
+      "id": "GPT-4_twin_3",
+      "model": "GPT-4",
+      "learning_rate": 0.0005,
+      "batch_size": 64,
+      "epochs": 30,
+      "optimizer": "AdamW",
+      "seed": 44,
+      "performance": 0.504,
+      "bigdaddyg_optimized": false
+    }
+  ],
+  "Stable-Diffusion": [
+    {
+      "id": "Stable-Diffusion_twin_1",
+      "model": "Stable-Diffusion",
+      "learning_rate": 0.0001,
+      "batch_size": 32,
+      "epochs": 10,
+      "optimizer": "AdamW",
+      "seed": 42,
+      "performance": 0.56,
+      "bigdaddyg_optimized": false
+    },
+    {
+      "id": "Stable-Diffusion_twin_2",
+      "model": "Stable-Diffusion",
+      "learning_rate": 0.00055,
+      "batch_size": 80,
+      "epochs": 20,
+      "optimizer": "Adam",
+      "seed": 43,
+      "performance": 0.446,
+      "bigdaddyg_optimized": false
+    },
+    {
+      "id": "Stable-Diffusion_twin_3",
+      "model": "Stable-Diffusion",
+      "learning_rate": 0.001,
+      "batch_size": 128,
+      "epochs": 30,
+      "optimizer": "SGD",
+      "seed": 44,
+      "performance": 0.3,
+      "bigdaddyg_optimized": false
+    }
+  ],
+  "CodeLlama-13B": [
+    {
+      "id": "CodeLlama-13B_twin_1",
+      "model": "CodeLlama-13B",
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "epochs": 10,
+      "optimizer": "AdamW",
+      "seed": 42,
+      "performance": 0.472,
+      "bigdaddyg_optimized": false
+    },
+    {
+      "id": "CodeLlama-13B_twin_2",
+      "model": "CodeLlama-13B",
+      "learning_rate": 0.000255,
+      "batch_size": 40,
+      "epochs": 20,
+      "optimizer": "Adam",
+      "seed": 43,
+      "performance": 0.652,
+      "bigdaddyg_optimized": false
+    },
+    {
+      "id": "CodeLlama-13B_twin_3",
+      "model": "CodeLlama-13B",
+      "learning_rate": 0.0005,
+      "batch_size": 64,
+      "epochs": 30,
+      "optimizer": "AdamW",
+      "seed": 44,
+      "performance": 0.504,
+      "bigdaddyg_optimized": false
+    }
+  ],
+  "Claude-3": [
+    {
+      "id": "Claude-3_twin_1",
+      "model": "Claude-3",
+      "learning_rate": 1e-05,
+      "batch_size": 16,
+      "epochs": 10,
+      "optimizer": "AdamW",
+      "seed": 42,
+      "performance": 0.472,
+      "bigdaddyg_optimized": false
+    },
+    {
+      "id": "Claude-3_twin_2",
+      "model": "Claude-3",
+      "learning_rate": 0.000255,
+      "batch_size": 40,
+      "epochs": 20,
+      "optimizer": "Adam",
+      "seed": 43,
+      "performance": 0.652,
+      "bigdaddyg_optimized": false
+    },
+    {
+      "id": "Claude-3_twin_3",
+      "model": "Claude-3",
+      "learning_rate": 0.0005,
+      "batch_size": 64,
+      "epochs": 30,
+      "optimizer": "AdamW",
+      "seed": 44,
+      "performance": 0.504,
+      "bigdaddyg_optimized": false
+    }
+  ]
+}

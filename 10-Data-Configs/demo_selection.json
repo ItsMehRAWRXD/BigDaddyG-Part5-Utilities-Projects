@@ -1,0 +1,202 @@
+{
+  "selection_summary": {
+    "selected_base_models": 3,
+    "selected_twins": 15,
+    "base_models": [
+      "BigDaddyG",
+      "Claude-3",
+      "GPT-4"
+    ],
+    "twins": [
+      "BigDaddyG_1",
+      "BigDaddyG_2",
+      "BigDaddyG_3",
+      "BigDaddyG_4",
+      "BigDaddyG_5",
+      "Claude-3_1",
+      "Claude-3_2",
+      "Claude-3_3",
+      "Claude-3_4",
+      "Claude-3_5",
+      "GPT-4_1",
+      "GPT-4_2",
+      "GPT-4_3",
+      "GPT-4_4",
+      "GPT-4_5"
+    ]
+  },
+  "models_data": {
+    "Claude-3": [
+      {
+        "name": "Claude-3_1",
+        "base_model": "Claude-3",
+        "twin_index": 0,
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "epochs": 50,
+        "random_seed": 42,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      },
+      {
+        "name": "Claude-3_2",
+        "base_model": "Claude-3",
+        "twin_index": 1,
+        "learning_rate": 0.0011,
+        "batch_size": 36,
+        "epochs": 52,
+        "random_seed": 43,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      },
+      {
+        "name": "Claude-3_3",
+        "base_model": "Claude-3",
+        "twin_index": 2,
+        "learning_rate": 0.0012000000000000001,
+        "batch_size": 40,
+        "epochs": 54,
+        "random_seed": 44,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      },
+      {
+        "name": "Claude-3_4",
+        "base_model": "Claude-3",
+        "twin_index": 3,
+        "learning_rate": 0.0013,
+        "batch_size": 44,
+        "epochs": 56,
+        "random_seed": 45,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      },
+      {
+        "name": "Claude-3_5",
+        "base_model": "Claude-3",
+        "twin_index": 4,
+        "learning_rate": 0.0014,
+        "batch_size": 48,
+        "epochs": 58,
+        "random_seed": 46,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      }
+    ],
+    "BigDaddyG": [
+      {
+        "name": "BigDaddyG_1",
+        "base_model": "BigDaddyG",
+        "twin_index": 0,
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "epochs": 50,
+        "random_seed": 42,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      },
+      {
+        "name": "BigDaddyG_2",
+        "base_model": "BigDaddyG",
+        "twin_index": 1,
+        "learning_rate": 0.0011,
+        "batch_size": 36,
+        "epochs": 52,
+        "random_seed": 43,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      },
+      {
+        "name": "BigDaddyG_3",
+        "base_model": "BigDaddyG",
+        "twin_index": 2,
+        "learning_rate": 0.0012000000000000001,
+        "batch_size": 40,
+        "epochs": 54,
+        "random_seed": 44,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      },
+      {
+        "name": "BigDaddyG_4",
+        "base_model": "BigDaddyG",
+        "twin_index": 3,
+        "learning_rate": 0.0013,
+        "batch_size": 44,
+        "epochs": 56,
+        "random_seed": 45,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      },
+      {
+        "name": "BigDaddyG_5",
+        "base_model": "BigDaddyG",
+        "twin_index": 4,
+        "learning_rate": 0.0014,
+        "batch_size": 48,
+        "epochs": 58,
+        "random_seed": 46,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      }
+    ],
+    "GPT-4": [
+      {
+        "name": "GPT-4_1",
+        "base_model": "GPT-4",
+        "twin_index": 0,
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "epochs": 50,
+        "random_seed": 42,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      },
+      {
+        "name": "GPT-4_2",
+        "base_model": "GPT-4",
+        "twin_index": 1,
+        "learning_rate": 0.0011,
+        "batch_size": 36,
+        "epochs": 52,
+        "random_seed": 43,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      },
+      {
+        "name": "GPT-4_3",
+        "base_model": "GPT-4",
+        "twin_index": 2,
+        "learning_rate": 0.0012000000000000001,
+        "batch_size": 40,
+        "epochs": 54,
+        "random_seed": 44,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      },
+      {
+        "name": "GPT-4_4",
+        "base_model": "GPT-4",
+        "twin_index": 3,
+        "learning_rate": 0.0013,
+        "batch_size": 44,
+        "epochs": 56,
+        "random_seed": 45,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      },
+      {
+        "name": "GPT-4_5",
+        "base_model": "GPT-4",
+        "twin_index": 4,
+        "learning_rate": 0.0014,
+        "batch_size": 48,
+        "epochs": 58,
+        "random_seed": 46,
+        "optimizer": "adam",
+        "loss_function": "categorical_crossentropy"
+      }
+    ]
+  },
+  "timestamp": "2024-01-01T00:00:00Z"
+}

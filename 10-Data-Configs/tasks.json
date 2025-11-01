@@ -1,0 +1,51 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Universal Compiler: Build",
+            "type": "shell",
+            "command": "ucc.bat",
+            "args": [
+                "${file}",
+                "-o",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Universal Compiler: Build & Run",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "ucc.bat ${file} -o ${fileDirname}\\${fileBasenameNoExtension}.exe && ${fileDirname}\\${fileBasenameNoExtension}.exe"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Universal Compiler: Debug Build",
+            "type": "shell",
+            "command": "ucc.bat",
+            "args": ["-g", "${file}", "-o", "${fileDirname}\\${fileBasenameNoExtension}.exe"],
+            "group": "build"
+        },
+        {
+            "label": "Universal Compiler: Optimized Build",
+            "type": "shell",
+            "command": "ucc.bat",
+            "args": ["-O2", "${file}", "-o", "${fileDirname}\\${fileBasenameNoExtension}.exe"],
+            "group": "build"
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+  "multiAI.fallbackMode": true,
+  "multiAI.preferredAI": "Ollama",
+  "multiAI.serverUrl": "http://localhost:11434",
+  "multiAI.timeout": 10000
+}

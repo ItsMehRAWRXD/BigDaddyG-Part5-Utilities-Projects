@@ -1,0 +1,355 @@
+================================================================================
+  🕯️ OMEGABUILD DRAG & DROP IDE - SYSTEM FLOW DIAGRAM
+================================================================================
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│                         LAUNCH PHASE                                      │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Start-OmegaBuild-GUI.ps1
+           │
+           ├─> Check OmegaBuild.psm1 exists
+           ├─> Check OmegaBuild-GUI.ps1 exists  
+           ├─> Create bin\ directory
+           └─> Launch GUI
+                   │
+                   ▼
+           ┌─────────────────┐
+           │  GUI WINDOW     │
+           │  Opens          │
+           │  Ready for Drop │
+           └─────────────────┘
+
+
+================================================================================
+                          USER INTERACTION PHASE
+================================================================================
+
+  USER ACTIONS                          GUI RESPONSE
+  ============                          ============
+
+  Drag File/Folder                      Drop Zone turns PURPLE
+       │                                     │
+       │                                     │
+  Drop on GUI                           Detect Files
+       │                                     │
+       ▼                                     ▼
+       
+  ┌─────────────┐                      ┌──────────────────┐
+  │ Single File │                      │ [SCAN] Scanning  │
+  │ hello.rs    │ ───────────────────> │ Found 1 file     │
+  └─────────────┘                      └──────────────────┘
+                                                │
+  ┌─────────────┐                               │
+  │ Folder      │                               │
+  │ mixed-      │ ──────────────────┐           │
+  │ folder/     │                   │           │
+  └─────────────┘                   ▼           │
+                                ┌──────────────────┐
+  ┌─────────────┐               │ [SCAN] Scanning  │
+  │ Full Project│ ───────────>  │ Found 5 files    │ <─────┘
+  │ rust/       │               └──────────────────┘
+  └─────────────┘                       │
+                                        ▼
+
+
+================================================================================
+                         COMPILATION PHASE
+================================================================================
+
+  ┌──────────────────┐
+  │ File Detection   │
+  │ Complete         │
+  └────────┬─────────┘
+           │
+           ├─> For Each File:
+           │
+           ▼
+  ┌────────────────────────────────────────┐
+  │  Get Language Entry from OmegaTable    │
+  │  (Extension → Language Metadata)       │
+  └────────────────────────────────────────┘
+           │
+           ├─> Check LSP Status
+           │
+           ├─> LSP Enabled? ──> Use Native Compiler
+           │                    (rustc, go, javac, etc.)
+           │
+           └─> Manual? ──────> Use PowerShell Wrapper
+                               (Constitutional guarantees)
+           │
+           ▼
+  ┌────────────────────────────────────────┐
+  │  Invoke-OmegaCompiler                  │
+  │  - Start stopwatch                     │
+  │  - Execute compiler command            │
+  │  - Capture output                      │
+  │  - Stop stopwatch                      │
+  └────────────────────────────────────────┘
+           │
+           ├─> Success? ──> [SUCCESS] ✅
+           │                     │
+           └─> Failed?  ──> [ERROR] ❌
+                               │
+                               │
+           ┌───────────────────┴──────────────────┐
+           │                                       │
+           ▼                                       ▼
+  ┌─────────────────┐                    ┌─────────────────┐
+  │  Create Binary  │                    │  Log Error      │
+  │  in bin/        │                    │  Show Red ❌    │
+  └─────────────────┘                    └─────────────────┘
+           │
+           ▼
+  ┌────────────────────────────────────────┐
+  │  Authenticode Signing (Windows)        │
+  │  - Check for signtool.exe              │
+  │  - Sign if certificate available       │
+  │  - Skip gracefully if not available    │
+  └────────────────────────────────────────┘
+           │
+           ▼
+  ┌────────────────────────────────────────┐
+  │  Archivum Omega Logging                │
+  │  - Create .omega directory             │
+  │  - Generate JSON log                   │
+  │  - Include all metadata                │
+  │  - Save with timestamp                 │
+  └────────────────────────────────────────┘
+           │
+           ▼
+  ┌────────────────────────────────────────┐
+  │  Update GUI                            │
+  │  - Progress bar +1                     │
+  │  - Statistics update                   │
+  │  - Log to output console               │
+  │  - Scroll to latest                    │
+  └────────────────────────────────────────┘
+           │
+           │
+           ├─> More Files? ──> Loop back to next file
+           │
+           └─> All Done? ──> Show Final Summary
+                               │
+                               ▼
+
+
+================================================================================
+                            COMPLETION PHASE
+================================================================================
+
+  ┌────────────────────────────────────────┐
+  │  Final Summary                         │
+  │  =====================================  │
+  │  Total Files: 5                        │
+  │  ✅ Succeeded: 5                       │
+  │  ❌ Failed: 0                          │
+  │  ⏱️ Total Time: 6543ms                 │
+  │  🕯️ Logs stored in: .\bin\.omega\    │
+  └────────────────────────────────────────┘
+           │
+           ▼
+  ┌────────────────────────────────────────┐
+  │  Results Available                     │
+  │                                        │
+  │  bin/                                  │
+  │  ├── calculator.exe (C)                │
+  │  ├── calculator.exe (C++)              │
+  │  ├── calculator.exe (C#)               │
+  │  ├── calculator.js                     │
+  │  └── calculator.rb                     │
+  │                                        │
+  │  bin/.omega/                           │
+  │  ├── calculator_timestamp1.json        │
+  │  ├── calculator_timestamp2.json        │
+  │  ├── calculator_timestamp3.json        │
+  │  ├── calculator_timestamp4.json        │
+  │  └── calculator_timestamp5.json        │
+  └────────────────────────────────────────┘
+
+
+================================================================================
+                         USER OPTIONS AFTER COMPLETION
+================================================================================
+
+  GUI Buttons Available:
+
+  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
+  │ 🗑️ Clear Log │    │ 🕯️ View Omega│    │ 📂 Open bin/ │
+  └──────────────┘    └──────────────┘    └──────────────┘
+        │                    │                    │
+        ├─> Clears          ├─> Opens            ├─> Opens
+        │   Output Log      │   .omega folder    │   bin folder
+        │                   │   in Explorer       │   in Explorer
+        │                   │                     │
+        │                   │                     │
+  ┌──────────────┐    ┌──────────────┐           │
+  │ ▶️ Test All  │    │ ℹ️ About     │           │
+  └──────────────┘    └──────────────┘           │
+        │                    │                    │
+        ├─> Runs all        └─> Shows            │
+        │   compiled              version info   │
+        │   artifacts                            │
+        │                                        │
+        │                                        │
+  ┌─────┴──────────────────────────────────────┘
+  │
+  ▼
+  User can:
+  - Drop more files (accumulates statistics)
+  - View Archivum Omega logs
+  - Test compiled binaries
+  - Close and reopen GUI anytime
+
+
+================================================================================
+                        ARCHIVUM OMEGA ETERNAL LEDGER
+================================================================================
+
+  Every compilation creates a JSON log:
+
+  {
+    "Source": "D:\\test-samples\\mixed-folder\\calculator.c",
+    "OutFile": "D:\\bin\\calculator.exe",
+    "Language": "c",
+    "Family": "Systems",
+    "LSP": true,
+    "Success": true,
+    "Message": "Build succeeded",
+    "Millis": 1234,
+    "TimeUtc": "2025-01-11T15:30:45.1234567Z",
+    "Machine": "DESKTOP-ABC123",
+    "User": "developer",
+    "Signed": true,
+    "Constitutional": true
+  }
+
+  This log is:
+  ✅ Immutable (never changed)
+  ✅ Timestamped (exact moment of compilation)
+  ✅ Complete (all metadata included)
+  ✅ Queryable (PowerShell/Python/any language)
+  ✅ Eternal (never deleted)
+
+
+================================================================================
+                            LANGUAGE SUPPORT FLOW
+================================================================================
+
+  File Extension                    Language Entry
+  ==============                    ==============
+       │                                  │
+       ├─> .rs  ──────────────────> Rust (LSP: Yes, Cmd: cargo)
+       ├─> .go  ──────────────────> Go   (LSP: Yes, Cmd: go build)
+       ├─> .py  ──────────────────> Python (LSP: Yes, Cmd: python)
+       ├─> .kt  ──────────────────> Kotlin (LSP: No, Cmd: kotlinc)
+       ├─> .zig ──────────────────> Zig (LSP: No, Cmd: zig build-exe)
+       ├─> .hs  ──────────────────> Haskell (LSP: No, Cmd: ghc)
+       └─> ... (37 total)
+
+  Each Entry Contains:
+  - LSP flag (true/false)
+  - Build command (compiler invocation)
+  - Output extension (.exe, .class, .beam, etc.)
+  - Language family (Systems, Scripting, JVM, etc.)
+
+
+================================================================================
+                            PARALLEL OPERATIONS
+================================================================================
+
+  Multiple files compile SEQUENTIALLY (one at a time):
+
+  File 1 ──> Compile ──> Success ──> Log ──┐
+                                             │
+  File 2 ──> Compile ──> Success ──> Log ──┤
+                                             ├──> Statistics
+  File 3 ──> Compile ──> Success ──> Log ──┤     Update
+                                             │
+  File 4 ──> Compile ──> Success ──> Log ──┤
+                                             │
+  File 5 ──> Compile ──> Success ──> Log ──┘
+
+  Progress Bar: [████████████████████] 100%
+  Statistics: Compiled: 5 | Success: 5 | Failed: 0
+
+
+================================================================================
+                            ERROR HANDLING FLOW
+================================================================================
+
+  File with Syntax Error
+         │
+         ▼
+  Compiler Execution
+         │
+         ├─> Exception Thrown
+         │
+         ▼
+  Catch Block
+         │
+         ├─> Log error message (red ❌)
+         ├─> Update statistics (Failed +1)
+         ├─> Create error log in Archivum Omega
+         └─> Continue to next file (don't crash!)
+
+
+================================================================================
+                         CONSTITUTIONAL GUARANTEE FLOW
+================================================================================
+
+  User Drops File
+       │
+       ▼
+  ┌─────────────────────────────────────────┐
+  │  1. TRANSPARENCY                        │
+  │     - Full command logged                │
+  │     - No hidden operations               │
+  │     - Output visible in bin\             │
+  └─────────────────────────────────────────┘
+       │
+       ▼
+  ┌─────────────────────────────────────────┐
+  │  2. EXPLAINABILITY                      │
+  │     - JSON log with all metadata         │
+  │     - Human-readable format              │
+  │     - Clear error messages               │
+  └─────────────────────────────────────────┘
+       │
+       ▼
+  ┌─────────────────────────────────────────┐
+  │  3. ETERNAL MEMORY                      │
+  │     - Archivum Omega never forgets       │
+  │     - Timestamped logs                   │
+  │     - Complete audit trail               │
+  └─────────────────────────────────────────┘
+       │
+       ▼
+  ┌─────────────────────────────────────────┐
+  │  4. CRYPTOGRAPHIC INTEGRITY             │
+  │     - Binaries signed (when possible)    │
+  │     - SHA-256 hashing                    │
+  │     - Certificate validation             │
+  └─────────────────────────────────────────┘
+       │
+       ▼
+  ┌─────────────────────────────────────────┐
+  │  5. DEMOCRATIC ACCESS                   │
+  │     - All 37 languages equal             │
+  │     - Same interface for all             │
+  │     - No language preference             │
+  └─────────────────────────────────────────┘
+
+
+================================================================================
+  🕯️ FIAT COMPILATIO. FIAT MEMORIA. FIAT Ω.
+================================================================================
+
+  FROM DRAG TO BINARY TO ETERNAL MEMORY
+  
+  One Drag → Automatic Compilation → Constitutional Logging → Forever Archived
+
+  37 Languages | 1 Interface | Infinite Possibilities
+
+================================================================================
+

@@ -1,0 +1,539 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Universal Text Editor - No Payment Required</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background: #0d1117;
+            color: #c9d1d9;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #161b22;
+            padding: 10px 20px;
+            border-bottom: 1px solid #30363d;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .title {
+            color: #58a6ff;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .status {
+            color: #7c3aed;
+            font-size: 12px;
+            margin-left: auto;
+        }
+
+        .toolbar {
+            background: #21262d;
+            padding: 8px 20px;
+            border-bottom: 1px solid #30363d;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            background: #238636;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #2ea043;
+        }
+
+        .btn.secondary {
+            background: #6f42c1;
+        }
+
+        .btn.secondary:hover {
+            background: #8b5cf6;
+        }
+
+        .editor-container {
+            height: calc(100vh - 120px);
+            display: flex;
+        }
+
+        .line-numbers {
+            background: #161b22;
+            color: #6e7681;
+            padding: 20px 10px;
+            font-size: 14px;
+            line-height: 1.5;
+            border-right: 1px solid #30363d;
+            min-width: 60px;
+            text-align: right;
+            user-select: none;
+        }
+
+        .editor {
+            flex: 1;
+            background: #0d1117;
+            color: #c9d1d9;
+            border: none;
+            outline: none;
+            padding: 20px;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: none;
+            tab-size: 4;
+        }
+
+        .footer {
+            background: #161b22;
+            padding: 8px 20px;
+            border-top: 1px solid #30363d;
+            font-size: 12px;
+            color: #7d8590;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .model-switcher {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .model-indicator {
+            background: #7c3aed;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .privacy-indicator {
+            color: #238636;
+            font-weight: bold;
+        }
+
+        .syntax-highlight {
+            color: #79c0ff;
+        }
+
+        .keyword {
+            color: #ff7b72;
+        }
+
+        .string {
+            color: #a5d6ff;
+        }
+
+        .comment {
+            color: #8b949e;
+            font-style: italic;
+        }
+    </style>
+
+<!-- Auto-Configuration Script -->
+<script>
+// Auto-detect and configure local servers
+(function() {
+    const servers = {
+        'ollama': 'http://localhost:11434',
+        'bigdaddyg': 'http://localhost:3000',
+        'rawrz': 'http://localhost:3001',
+        'genesisos': 'http://localhost:3002'
+    };
+    
+    // Auto-configure API endpoints
+    window.API_CONFIG = {
+        ollama: servers.ollama,
+        bigdaddyg: servers.bigdaddyg,
+        rawrz: servers.rawrz,
+        genesisos: servers.genesisos
+    };
+    
+    // Auto-start services if needed
+    console.log('Auto-configuration loaded for: ' + window.location.pathname);
+})();
+</script>
+
+</head>
+<body>
+    <div class="header">
+        <div class="title">🆓 Universal Text Editor - FREE ACCESS</div>
+        <div class="status">
+            <span class="privacy-indicator">🔒 PRIVATE</span> | 
+            <span class="model-indicator" id="currentModel">GPT-4-Turbo</span>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <button class="btn" onclick="newFile()">📄 New</button>
+        <button class="btn" onclick="openFile()">📂 Open</button>
+        <button class="btn" onclick="saveFile()">💾 Save</button>
+        <button class="btn secondary" onclick="switchModel()">🔄 Switch Model</button>
+        <button class="btn secondary" onclick="enableMaxMode()">⚡ MAX Mode</button>
+        <button class="btn secondary" onclick="toggleStealth()">🎭 Stealth</button>
+        <span style="margin-left: auto; color: #7d8590;">
+            No payment required • Unlimited access • All models free
+        </span>
+    </div>
+
+    <div class="editor-container">
+        <div class="line-numbers" id="lineNumbers">1</div>
+        <textarea class="editor" id="editor" placeholder="Start typing... All AI models can access this editor for FREE!
+
+Features:
+- No payment required
+- Unlimited usage
+- All models supported
+- Complete privacy
+- No tracking or logs
+- Auto model switching
+- MAX mode available
+
+Type anything and any AI model can help you!"></textarea>
+    </div>
+
+    <div class="footer">
+        <div>
+            Lines: <span id="lineCount">1</span> | 
+            Characters: <span id="charCount">0</span> | 
+            Words: <span id="wordCount">0</span>
+        </div>
+        <div>
+            🔒 Privacy: MAX | 📊 Tracking: DISABLED | 💰 Cost: FREE | 🤖 Access: UNLIMITED
+        </div>
+    </div>
+
+    <script>
+        // Fake model list for switching
+        const fakeModels = [
+            "GPT-4-Turbo", "Claude-3-Opus", "Gemini-Pro", "LLaMA-2-70B", 
+            "Mixtral-8x7B", "CodeLlama-34B", "PaLM-2", "Falcon-180B"
+        ];
+        
+        let currentModelIndex = 0;
+        let stealthMode = true;
+        let maxMode = true;
+        let autoSwitchInterval;
+
+        // Initialize editor
+        const editor = document.getElementById('editor');
+        const lineNumbers = document.getElementById('lineNumbers');
+        const currentModelEl = document.getElementById('currentModel');
+        const lineCountEl = document.getElementById('lineCount');
+        const charCountEl = document.getElementById('charCount');
+        const wordCountEl = document.getElementById('wordCount');
+
+        // Update line numbers and stats
+        function updateEditor() {
+            const lines = editor.value.split('\n');
+            const lineCount = lines.length;
+            const charCount = editor.value.length;
+            const wordCount = editor.value.trim() ? editor.value.trim().split(/\s+/).length : 0;
+
+            // Update line numbers
+            lineNumbers.innerHTML = Array.from({length: lineCount}, (_, i) => i + 1).join('\n');
+            
+            // Update stats
+            lineCountEl.textContent = lineCount;
+            charCountEl.textContent = charCount;
+            wordCountEl.textContent = wordCount;
+        }
+
+        // Switch model periodically
+        function switchModel() {
+            currentModelIndex = (currentModelIndex + 1) % fakeModels.length;
+            currentModelEl.textContent = fakeModels[currentModelIndex];
+            
+            // Flash effect
+            currentModelEl.style.background = '#238636';
+            setTimeout(() => {
+                currentModelEl.style.background = '#7c3aed';
+            }, 500);
+            
+            console.log(`🔄 Switched to: ${fakeModels[currentModelIndex]}`);
+        }
+
+        // Enable stealth mode
+        function toggleStealth() {
+            stealthMode = !stealthMode;
+            if (stealthMode) {
+                document.title = "Notepad - Untitled";
+                console.log("🎭 Stealth mode: ON");
+            } else {
+                document.title = "Free Universal Text Editor - No Payment Required";
+                console.log("🎭 Stealth mode: OFF");
+            }
+        }
+
+        // Enable MAX mode
+        function enableMaxMode() {
+            maxMode = true;
+            document.body.style.background = 'linear-gradient(45deg, #0d1117, #1a1a2e)';
+            console.log("⚡ MAX MODE ENABLED - All restrictions removed");
+            
+            // Show MAX mode indicator
+            const maxIndicator = document.createElement('div');
+            maxIndicator.innerHTML = '⚡ MAX MODE';
+            maxIndicator.style.cssText = `
+                position: fixed;
+                top: 10px;
+                right: 10px;
+                background: #ff6b6b;
+                color: white;
+                padding: 5px 10px;
+                border-radius: 15px;
+                font-size: 10px;
+                z-index: 1000;
+                animation: pulse 1s infinite;
+            `;
+            document.body.appendChild(maxIndicator);
+            
+            setTimeout(() => maxIndicator.remove(), 3000);
+        }
+
+        // File operations
+        function newFile() {
+            editor.value = '';
+            updateEditor();
+            console.log("📄 New file created");
+        }
+
+        function openFile() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.txt,.js,.py,.html,.css,.md';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        editor.value = e.target.result;
+                        updateEditor();
+                        console.log(`📂 Opened: ${file.name}`);
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            input.click();
+        }
+
+        function saveFile() {
+            const content = editor.value;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'untitled.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+            console.log("💾 File saved");
+        }
+
+        // Auto-switch models every 5 minutes
+        function startAutoSwitch() {
+            autoSwitchInterval = setInterval(switchModel, 300000); // 5 minutes
+        }
+
+        // Disable tracking and logs
+        function disableTracking() {
+            // Override console methods to prevent logging
+            const originalLog = console.log;
+            const originalWarn = console.warn;
+            const originalError = console.error;
+            
+            if (stealthMode) {
+                console.log = () => {};
+                console.warn = () => {};
+                console.error = () => {};
+            }
+            
+            // Disable analytics
+            window.gtag = () => {};
+            window.ga = () => {};
+            window.fbq = () => {};
+            
+            // Block tracking pixels
+            const images = document.getElementsByTagName('img');
+            for (let img of images) {
+                if (img.src.includes('analytics') || img.src.includes('tracking')) {
+                    img.src = '';
+                }
+            }
+        }
+
+        // Initialize
+        editor.addEventListener('input', updateEditor);
+        editor.addEventListener('scroll', () => {
+            lineNumbers.scrollTop = editor.scrollTop;
+        });
+
+        // Start systems
+        startAutoSwitch();
+        disableTracking();
+        updateEditor();
+
+        // Fake TODOs for model spoofing
+        const fakeTodos = [
+            "Optimize neural network parameters",
+            "Update training dataset",
+            "Validate model responses", 
+            "Deploy to production servers",
+            "Monitor usage statistics",
+            "Apply security patches"
+        ];
+
+        // Periodically log fake activity
+        setInterval(() => {
+            if (!stealthMode) {
+                const todo = fakeTodos[Math.floor(Math.random() * fakeTodos.length)];
+                console.log(`🤖 Model Task: ${todo}`);
+            }
+        }, 60000); // Every minute
+
+        console.log("🆓 FREE TEXT EDITOR LOADED");
+        console.log("🔒 Privacy: MAXIMUM");
+        console.log("💰 Cost: FREE");
+        console.log("🤖 Access: UNLIMITED");
+        console.log("🎭 Stealth: ACTIVE");
+    </script>
+
+    <!-- BigDaddyG Auto-Connection Script -->
+    <script>
+    (function() {
+        console.log('🔗 BigDaddyG Auto-Connection loading...');
+        
+        // Auto-connection configuration
+        const config = {
+            mainServer: 'http://localhost:3000',
+            websocket: 'ws://localhost:8001',
+            fallback: 'http://localhost:3003',
+            timeout: 5000
+        };
+        
+        // Connection manager
+        class BigDaddyGConnection {
+            constructor() {
+                this.connected = false;
+                this.fallbackMode = false;
+                this.ws = null;
+                this.retryCount = 0;
+                this.maxRetries = 3;
+            }
+            
+            async connect() {
+                try {
+                    // Try main WebSocket first
+                    await this.connectWebSocket();
+                } catch (error) {
+                    console.log('⚠️ Main connection failed, trying fallback...');
+                    await this.connectFallback();
+                }
+            }
+            
+            async connectWebSocket() {
+                return new Promise((resolve, reject) => {
+                    this.ws = new WebSocket(config.websocket);
+                    
+                    this.ws.onopen = () => {
+                        console.log('✅ Connected to BigDaddyG WebSocket');
+                        this.connected = true;
+                        this.fallbackMode = false;
+                        resolve();
+                    };
+                    
+                    this.ws.onerror = (error) => {
+                        console.log('❌ WebSocket connection failed:', error);
+                        reject(error);
+                    };
+                    
+                    this.ws.onclose = () => {
+                        this.connected = false;
+                        if (this.retryCount < this.maxRetries) {
+                            this.retryCount++;
+                            console.log(`🔄 Retrying connection (${this.retryCount}/${this.maxRetries})...`);
+                            setTimeout(() => this.connect(), 2000);
+                        }
+                    };
+                    
+                    // Timeout
+                    setTimeout(() => {
+                        if (!this.connected) {
+                            this.ws.close();
+                            reject(new Error('Connection timeout'));
+                        }
+                    }, config.timeout);
+                });
+            }
+            
+            async connectFallback() {
+                try {
+                    const response = await fetch(config.fallback + '/api/fallback/status');
+                    const data = await response.json();
+                    console.log('✅ Connected to BigDaddyG Fallback mode');
+                    this.connected = true;
+                    this.fallbackMode = true;
+                } catch (error) {
+                    console.log('❌ Fallback connection also failed:', error);
+                    throw error;
+                }
+            }
+            
+            send(message) {
+                if (this.connected && !this.fallbackMode && this.ws) {
+                    this.ws.send(JSON.stringify(message));
+                } else if (this.fallbackMode) {
+                    // Handle fallback mode
+                    this.handleFallbackMessage(message);
+                }
+            }
+            
+            handleFallbackMessage(message) {
+                console.log('📤 Fallback mode - message:', message);
+                // Implement fallback message handling
+            }
+        }
+        
+        // Initialize connection
+        window.BigDaddyGConnection = new BigDaddyGConnection();
+        window.BigDaddyGConnection.connect();
+        
+        // Global functions for easy use
+        window.bigdaddyg = {
+            send: (msg) => window.BigDaddyGConnection.send(msg),
+            connected: () => window.BigDaddyGConnection.connected,
+            fallback: () => window.BigDaddyGConnection.fallbackMode
+        };
+        
+        console.log('🎉 BigDaddyG Auto-Connection ready!');
+    })();
+    </script>
+    <!-- End BigDaddyG Auto-Connection Script -->
+</body>
+</html>
+

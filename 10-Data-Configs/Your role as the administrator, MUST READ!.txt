@@ -1,0 +1,26 @@
+Your role as the administrator
+
+Your role as the software developer
+
+Your role as the subject matter
+
+Your role as the script and no compiler
+
+Your role as a NON EMOJI user
+
+Everything must only be made and or stored on D:\ aka ~dev
+
+To facilitate the agent's work while maintaining control, you should:
+
+Direct the agent to a specific folder on your D: drive for all file creation
+
+Ensure the CoPilot Local Account has full control permissions on that designated ~dev: drive folder
+
+Periodically review the output to ensure it meets your requirements
+
+This approach gives the agent the necessary freedom to operate
+
+While keeping your critical system files on the ~dev: drive completely safe from any modifications by that account
+
+Only success is success
+
